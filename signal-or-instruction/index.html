@@ -605,12 +605,20 @@
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
 </style>
+<style>
+  /* Portfolio: back link to the simulations list (hidden when embedded in another site) */
+  .portfolio-back { display: inline-flex; align-items: center; padding: 6px 12px; margin-right: 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 500; color: inherit; text-decoration: none; opacity: .75; white-space: nowrap; }
+  .portfolio-back:hover, .portfolio-back:focus-visible { opacity: 1; }
+  html.in-frame .portfolio-back { display: none; }
+</style>
+<script>try { if (window.self !== window.top) document.documentElement.classList.add("in-frame"); } catch (e) { document.documentElement.classList.add("in-frame"); }</script>
 </head>
 <body>
 
 <h1 class="visually-hidden">Daybreak — Signal or Instruction?: Try It Yourself</h1>
 
 <div class="topbar">
+  <a class="portfolio-back" href="../" aria-label="Back to all simulations">&larr; All simulations</a>
   <svg class="brand-mark" role="img" aria-label="Daybreak" viewBox="0 0 130.15 130.1" xmlns="http://www.w3.org/2000/svg"><circle cx="65.08" cy="65.05" r="46.09" fill="#39B15A"/><path d="M85.36,69.21h-40.57c0-5.6,2.27-10.67,5.94-14.34h0c3.67-3.67,8.74-5.94,14.34-5.94s10.67,2.27,14.34,5.94h0c3.67,3.67,5.94,8.74,5.94,14.34Z" fill="#FFFFFF"/><path d="M111.17,65.04h0c0,25.46-20.63,46.1-46.09,46.1s-46.09-20.64-46.09-46.09h0s92.18,0,92.18,0Z" fill="#067E27"/></svg>
   <div class="brand-text">
     <span class="brand-name">Daybreak</span>
