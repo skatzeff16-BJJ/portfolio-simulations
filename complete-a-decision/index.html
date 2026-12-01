@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<title>Complete a Decision — Try It Yourself</title>
+<style>
+  :root {
+    /* ══ §1 PRIMITIVES — DDS colors ══ */
+    --neutral-light-100: #ffffff; --neutral-light-200: #f6f6f7; --neutral-light-300: #ecedee;
+    --neutral-light-400: #dddee1; --neutral-light-500: #c3c5c8; --neutral-light-600: #8e939b;
+    --neutral-light-700: #696f79; --neutral-light-800: #4b515c; --neutral-light-900: #303644;
+    --neutral-light-1000: #1e222b; --neutral-light-1100: #0e1218;
+    --neutral-dark-100: #11141b; --neutral-dark-200: #1a1d23; --neutral-dark-300: #1f2229;
+    --neutral-dark-400: #32363e; --neutral-dark-500: #454a54; --neutral-dark-600: #626874;
+    --neutral-dark-700: #8f949b; --neutral-dark-800: #b2b6bc; --neutral-dark-900: #cdcfd2;
+    --neutral-dark-1000: #e4e5e6; --neutral-dark-1100: #f4f4f5;
+    --green-50: #effcf4; --green-100: #daf6e4; --green-200: #b5ebc8; --green-300: #86daa4;
+    --green-400: #5bc683; --green-500: #39b15a; --green-600: #239545; --green-700: #177937;
+    --green-800: #0e5828; --green-900: #093819; --green-950: #03200e;
+    --amber-50: #fff9e0; --amber-100: #fceab1; --amber-200: #f9d680; --amber-300: #f5c346;
+    --amber-400: #f1b11c; --amber-500: #f0a40c; --amber-600: #ce8908; --amber-700: #a36d0b;
+    --amber-800: #704c0a; --amber-900: #4a3309; --amber-950: #261a03;
+    --red-50: #feeded; --red-100: #fdd9d8; --red-200: #fbb6b4; --red-300: #f58885;
+    --red-500: #e22d27; --red-600: #c31f1a; --red-700: #921611; --red-900: #3d0b08;
+    --blue-50: #ebf3ff; --blue-100: #d2e2fe; --blue-200: #c6dcfd; --blue-300: #99c0fb;
+    --blue-500: #2371ef; --blue-600: #145fd6; --blue-700: #0f4dae; --blue-900: #08275a;
+    --lime-50: #f6fce3; --lime-100: #e9f7c3; --lime-300: #bee269; --lime-500: #b1d93c;
+    --lime-700: #669312; --lime-800: #46630e; --lime-900: #2c3c0b;
+
+    /* ══ §2 SEMANTIC ══ */
+    --bg-default: var(--neutral-light-100);
+    --bg-subtle: var(--neutral-light-200);
+    --bg-subtle-hovered: var(--neutral-light-300);
+    --bg-input: var(--neutral-light-200);
+    --bg-selected: var(--neutral-light-300);
+    --bg-disabled: var(--neutral-light-300);
+    --bg-brand-bold: var(--green-700);
+    --bg-brand-bold-hovered: var(--green-800);
+    --bg-success-subtle: var(--green-50);
+    --bg-success: var(--green-100);
+    --bg-human-subtle: var(--blue-50);
+    --bg-human: var(--blue-100);
+    --bg-warning-subtle: var(--amber-50);
+    --bg-warning: var(--amber-100);
+    --bg-danger-subtle: var(--red-50);
+
+    --text-primary: var(--neutral-light-1100);
+    --text-secondary: var(--neutral-light-800);
+    --text-subtlest: var(--neutral-light-700);
+    --text-inverse: var(--neutral-light-100);
+    --text-brand: var(--green-700);
+    --text-success: var(--green-700);
+    --text-human: var(--blue-700);
+    --text-warning: var(--amber-800);
+    --text-danger: var(--red-700);
+
+    --border-subtle: var(--neutral-light-300);
+    --border-default: var(--neutral-light-400);
+    --border-bold: var(--neutral-light-500);
+    --border-focused: var(--green-700);
+    --border-input: var(--neutral-light-400);
+    --border-warning: var(--amber-700);
+    --border-danger: var(--red-300);
+    --border-emphasis: var(--neutral-light-700);
+
+    --icon-subtle: var(--neutral-light-700);
+    --icon-subtlest: var(--neutral-light-600);
+    --icon-brand: var(--green-700);
+    --icon-warning: var(--amber-800);
+    --icon-danger: var(--red-600);
+    --icon-human: var(--blue-600);
+
+    --font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+    --text-micro: 11px; --text-xs: 12px; --text-sm: 13px; --text-base: 15px;
+    --text-h5: 17px; --text-h4: 19px; --text-h3: 22px; --text-h2: 26px; --text-h1: 32px;
+    --lh-body: 24px; --lh-small: 17px;
+    --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600;
+
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-7: 28px; --space-8: 32px; --space-9: 36px; --space-10: 40px;
+
+    --radius-sm: 4px; --radius-md: 8px; --radius-lg: 10px; --radius-pill: 9999px;
+
+    --elev-raised: 0 2px 8px color-mix(in oklab, var(--text-primary), transparent 94%);
+    --elev-ring: 0 0 0 1px var(--border-default);
+    --focus-ring: 0 0 0 3px color-mix(in oklab, var(--border-focused), transparent 70%);
+
+    --motion-fast: 150ms; --motion-base: 200ms; --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    --pill-amber-bg: var(--amber-100);
+    --pill-amber-border: var(--amber-300);
+    --pill-red-bg: var(--red-100);
+    --pill-red-border: var(--red-600);
+    --bg-agent-subtle: var(--lime-50);
+    --text-agent: var(--lime-800);
+    --border-agent: var(--lime-300);
+
+    --chart-forecast-daybreak: #7c5cfc;
+    --chart-forecast-customer: var(--blue-500);
+    --chart-machine-forecast: var(--green-500);
+    --chart-history-ty: var(--neutral-light-1000);
+    --chart-history-ly: var(--neutral-light-800);
+    --chart-threshold: var(--neutral-light-300);
+
+    --surface-nav-active: var(--green-100);
+    --surface-row-highlight: var(--green-50);
+    --surface-hint: var(--neutral-light-1000);
+    --text-hint: var(--neutral-light-100);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-default: var(--neutral-dark-100); --bg-subtle: var(--neutral-dark-200);
+      --bg-subtle-hovered: var(--neutral-dark-300); --bg-input: var(--neutral-dark-300);
+      --bg-selected: var(--neutral-dark-400); --bg-disabled: var(--neutral-dark-300);
+      --bg-brand-bold: var(--green-600); --bg-brand-bold-hovered: var(--green-500);
+      --bg-success-subtle: var(--green-900); --bg-success: var(--green-800);
+      --bg-human-subtle: var(--blue-900); --bg-human: var(--blue-700);
+      --bg-warning-subtle: var(--amber-900); --bg-warning: var(--amber-800);
+      --bg-danger-subtle: var(--red-900);
+      --text-primary: var(--neutral-dark-1100); --text-secondary: var(--neutral-dark-900);
+      --text-subtlest: var(--neutral-dark-700); --text-inverse: var(--neutral-dark-100);
+      --text-brand: var(--green-400); --text-success: var(--green-300);
+      --text-human: var(--blue-300); --text-warning: var(--amber-300); --text-danger: var(--red-300);
+      --border-subtle: var(--neutral-dark-300); --border-default: var(--neutral-dark-400);
+      --border-bold: var(--neutral-dark-500); --border-focused: var(--green-400);
+      --border-input: var(--neutral-dark-400); --border-warning: var(--amber-300); --border-danger: var(--red-700); --border-emphasis: var(--neutral-dark-800);
+      --icon-subtle: var(--neutral-dark-800); --icon-subtlest: var(--neutral-dark-700);
+      --icon-brand: var(--green-400); --icon-warning: var(--amber-300); --icon-danger: var(--red-300);
+      --icon-human: var(--blue-300);
+      --pill-amber-bg: var(--amber-900); --pill-amber-border: var(--amber-700);
+      --pill-red-bg: var(--red-900); --pill-red-border: var(--red-300);
+      --bg-agent-subtle: var(--lime-900); --text-agent: var(--lime-300); --border-agent: var(--lime-700);
+      --chart-forecast-daybreak: #a78bfa; --chart-forecast-customer: var(--blue-300); --chart-machine-forecast: var(--green-400);
+      --chart-history-ty: var(--neutral-dark-1100); --chart-history-ly: var(--neutral-dark-800);
+      --chart-threshold: var(--neutral-dark-400);
+      --surface-nav-active: var(--green-900); --surface-row-highlight: var(--green-950);
+      --surface-hint: var(--neutral-dark-1100); --text-hint: var(--neutral-dark-100);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-default: var(--neutral-dark-100); --bg-subtle: var(--neutral-dark-200);
+    --bg-subtle-hovered: var(--neutral-dark-300); --bg-input: var(--neutral-dark-300);
+    --bg-selected: var(--neutral-dark-400); --bg-disabled: var(--neutral-dark-300);
+    --bg-brand-bold: var(--green-600); --bg-brand-bold-hovered: var(--green-500);
+    --bg-success-subtle: var(--green-900); --bg-success: var(--green-800);
+    --bg-human-subtle: var(--blue-900); --bg-human: var(--blue-700);
+    --bg-warning-subtle: var(--amber-900); --bg-warning: var(--amber-800);
+    --bg-danger-subtle: var(--red-900);
+    --text-primary: var(--neutral-dark-1100); --text-secondary: var(--neutral-dark-900);
+    --text-subtlest: var(--neutral-dark-700); --text-inverse: var(--neutral-dark-100);
+    --text-brand: var(--green-400); --text-success: var(--green-300);
+    --text-human: var(--blue-300); --text-warning: var(--amber-300); --text-danger: var(--red-300);
+    --border-subtle: var(--neutral-dark-300); --border-default: var(--neutral-dark-400);
+    --border-bold: var(--neutral-dark-500); --border-focused: var(--green-400);
+    --border-input: var(--neutral-dark-400); --border-warning: var(--amber-300); --border-danger: var(--red-700); --border-emphasis: var(--neutral-dark-800);
+    --icon-subtle: var(--neutral-dark-800); --icon-subtlest: var(--neutral-dark-700);
+    --icon-brand: var(--green-400); --icon-warning: var(--amber-300); --icon-danger: var(--red-300);
+    --icon-human: var(--blue-300);
+    --pill-amber-bg: var(--amber-900); --pill-amber-border: var(--amber-700);
+    --pill-red-bg: var(--red-900); --pill-red-border: var(--red-300);
+    --bg-agent-subtle: var(--lime-900); --text-agent: var(--lime-300); --border-agent: var(--lime-700);
+    --chart-forecast-daybreak: #a78bfa; --chart-forecast-customer: var(--blue-300); --chart-machine-forecast: var(--green-400);
+    --chart-history-ty: var(--neutral-dark-1100); --chart-history-ly: var(--neutral-dark-800);
+    --chart-threshold: var(--neutral-dark-400);
+    --surface-nav-active: var(--green-900); --surface-row-highlight: var(--green-950);
+    --surface-hint: var(--neutral-dark-1100); --text-hint: var(--neutral-dark-100);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg-subtle); color: var(--text-primary); font-family: var(--font-body);
+    font-size: var(--text-base); line-height: var(--lh-body); -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2.5px solid var(--border-focused); outline-offset: 2px; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  .topbar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6);
+    background: var(--bg-default); border-bottom: 1px solid var(--border-subtle); }
+  .brand-mark { width: 26px; height: 26px; flex-shrink: 0; display: block; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-name { font-weight: var(--weight-semibold); font-size: var(--text-h5); }
+  .activity-name { font-size: var(--text-xs); color: var(--text-subtlest); }
+  .topbar-stepper { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
+  .dot-step { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: var(--text-xs); font-weight: var(--weight-semibold); background: var(--bg-subtle); color: var(--text-subtlest);
+    border: 1px solid var(--border-default); flex-shrink: 0;
+    transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard); }
+  .dot-step.active { background: var(--bg-brand-bold); color: var(--text-inverse); border-color: transparent; }
+  .dot-step.complete { background: var(--green-100); color: var(--text-brand); border-color: transparent; }
+  .dot-step svg { width: 12px; height: 12px; flex-shrink: 0; display: block; }
+  .dot-line { width: 16px; height: 1px; background: var(--border-default); flex-shrink: 0; }
+  @media (max-width: 860px) { .topbar-stepper { display: none; } }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-5);
+    max-width: 1920px; margin: 0 auto; padding: var(--space-6); align-items: start; }
+  /* Instructions rail stays pinned to the right at desktop/laptop/tablet widths — it must
+     never collapse below the main content here. Only below MOBILE_BP does it become a
+     right-anchored slide-in drawer (see .coach rules further down). */
+  @media (max-width: 1180px) and (min-width: 681px) { .layout { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-4); } }
+  @media (max-width: 680px) { .layout { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); } }
+
+  .product-frame { position: relative; background: var(--bg-default); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); display: flex; min-height: 600px; overflow: hidden; max-width: 100%; }
+  @media (max-width: 900px) { .product-frame { flex-direction: column; min-height: 0; } }
+
+  .hint-layer { position: absolute; inset: 0; pointer-events: none; z-index: 90; }
+  .hint-ring { position: absolute; border: 2px solid var(--amber-500); border-radius: var(--radius-md);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--amber-500), transparent 70%);
+    animation: hintPulse 1.3s ease-in-out infinite; }
+  .hint-bubble { position: absolute; max-width: 240px; background: var(--text-primary); color: var(--bg-default);
+    font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1.3;
+    padding: 6px 10px; border-radius: var(--radius-sm); box-shadow: var(--elev-raised); z-index: 2;}
+  @keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--amber-500), transparent 70%); }
+    50% { box-shadow: 0 0 0 9px color-mix(in oklab, var(--amber-500), transparent 85%); }
+  }
+
+  .sim-badge { position: absolute; top: var(--space-3); right: var(--space-4); font-size: var(--text-xs);
+    text-transform: uppercase; letter-spacing: .05em; color: var(--text-subtlest); background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle); padding: 2px var(--space-2); border-radius: var(--radius-pill);
+    display: flex; align-items: center; gap: 5px; z-index: 6; max-width: calc(100% - var(--space-8)); }
+  .sim-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber-500); flex-shrink: 0; }
+  @media (max-width: 480px) {
+    .sim-badge { position: static; display: inline-flex; margin-bottom: var(--space-2); max-width: 100%; }
+    .screen-header { padding-right: 0; flex-wrap: wrap; }
+  }
+
+  .rail { width: 52px; flex-shrink: 0; background: var(--neutral-dark-100); display: flex; flex-direction: column;
+    align-items: center; padding: var(--space-3) 0; gap: 4px; }
+  @media (max-width: 900px) { .rail { width: 100%; flex-direction: row; padding: var(--space-2); } .rail-spacer{display:none;} }
+  .rail-mark { width: 24px; height: 24px; flex-shrink: 0; display: block; margin-bottom: var(--space-3); }
+  @media (max-width: 900px) { .rail-mark { margin-bottom: 0; margin-right: var(--space-2); } }
+  .rail-btn { width: 34px; height: 34px; border-radius: var(--radius-md); border: none; background: transparent;
+    display: flex; align-items: center; justify-content: center; color: var(--neutral-dark-700); }
+  .rail-btn.active { background: var(--neutral-dark-400); color: var(--neutral-dark-1100); }
+  .rail-btn:not(.active):not(.inert):hover { background: var(--neutral-dark-300); color: var(--neutral-dark-900); }
+  .rail-btn.inert { color: var(--neutral-dark-500); cursor: default; }
+  .rail-btn svg { width: 17px; height: 17px; }
+  .rail-spacer { flex: 1; }
+  .rail-divider { width: 24px; height: 1px; background: var(--neutral-dark-400); margin: 4px 0; }
+  .rail-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--neutral-dark-500);
+    color: var(--neutral-dark-1100); font-size: 10px; font-weight: var(--weight-semibold);
+    display: flex; align-items: center; justify-content: center; letter-spacing: .02em; }
+
+  .screen { position: relative; flex: 1; min-width: 0; overflow: visible; display: flex; }
+  .screen-pad { flex: 1; min-width: 0; padding: var(--space-6); padding-bottom: 76px; }
+  .screen-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); gap: var(--space-4); padding-right: 130px; }
+  .screen-title { font-size: var(--text-h2); font-weight: var(--weight-semibold); margin: 0; }
+  .screen-sub { font-size: var(--text-sm); color: var(--text-subtlest); margin-top: 2px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+  .meta-pill { background: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    font-size: var(--text-xs); font-weight: var(--weight-medium); padding: 4px var(--space-3); border-radius: var(--radius-pill); }
+  .section-heading { font-size: var(--text-h4); font-weight: var(--weight-semibold); margin: 0 0 var(--space-4); }
+
+  .back-link-bar { position: sticky; top: 0; z-index: 5; background: var(--bg-default);
+    padding-bottom: var(--space-3); margin-bottom: var(--space-2); }
+  .back-link { all: unset; display: inline-flex; align-items: center; gap: 6px; color: var(--text-brand);
+    font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer;
+    background: var(--bg-success-subtle); border: 1px solid var(--green-200); border-radius: var(--radius-pill);
+    padding: 6px var(--space-3) 6px var(--space-2); }
+  .back-link:hover { background: var(--bg-success); }
+  .back-link svg { width: 14px; height: 14px; }
+
+  .worklist-tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .worklist-tab { background: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    font-size: var(--text-sm); font-weight: var(--weight-medium); padding: 7px var(--space-4); border-radius: var(--radius-pill); }
+  .worklist-tab.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-default); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+  table.worklist { width: 100%; border-collapse: collapse; min-width: 560px; font-size: var(--text-base); }
+  @media (max-width: 760px) { .worklist thead th, .worklist tbody td { padding: 8px var(--space-2); font-size: var(--text-sm); } }
+  .worklist thead th { background: var(--bg-subtle); text-align: left; padding: var(--space-3);
+    border-bottom: 1px solid var(--border-default); font-size: var(--text-xs); text-transform: uppercase;
+    letter-spacing: .03em; color: var(--text-secondary); font-weight: var(--weight-semibold); white-space: nowrap; }
+  .worklist th.num, .worklist td.num { text-align: right; }
+  .worklist tbody td { padding: var(--space-3); border-bottom: 1px solid var(--border-subtle); font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .worklist tbody tr:last-child td { border-bottom: none; }
+  .worklist tbody tr.active-row { background: var(--surface-row-highlight); }
+  .worklist tbody tr.locked-row, .worklist tbody tr.filler-row { color: var(--text-subtlest); }
+  .mono-id { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: var(--text-sm); }
+  .product-cell { cursor: pointer; border-radius: var(--radius-sm); }
+  .product-cell:hover { background: var(--bg-subtle-hovered); }
+  .revenue-stack { display: flex; flex-direction: column; gap: 1px; }
+  .revenue-cell { font-weight: var(--weight-semibold); font-size: var(--text-base); }
+  .revenue-sub { font-size: var(--text-xs); color: var(--text-subtlest); font-weight: var(--weight-regular); }
+  th.action-cell, td.action-cell { position: sticky; right: 0; box-shadow: -8px 0 8px -8px color-mix(in oklab, var(--text-primary), transparent 85%); }
+  th.action-cell { background: var(--bg-subtle); }
+  td.action-cell { background: var(--bg-default); }
+  .worklist tbody tr.active-row td.action-cell { background: var(--surface-row-highlight); }
+  .worklist tbody tr.locked-row td.action-cell, .worklist tbody tr.filler-row td.action-cell { background: var(--bg-default); }
+  .action-btn { background: var(--bg-brand-bold); color: var(--text-inverse); border: none; font-size: var(--text-xs);
+    font-weight: var(--weight-medium); padding: 6px var(--space-3); border-radius: var(--radius-sm); white-space: nowrap; }
+  .action-btn:hover { background: var(--bg-brand-bold-hovered); }
+  .action-btn.outline { background: transparent; border: 1px solid var(--border-default); color: var(--text-secondary); }
+  .action-btn[disabled] { opacity: .5; cursor: default; background: var(--bg-subtle-hovered); color: var(--text-subtlest); }
+  .action-btn[disabled]:hover { background: var(--bg-subtle-hovered); }
+
+  .pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: var(--radius-pill);
+    font-size: var(--text-xs); font-weight: var(--weight-medium); border: 1px solid transparent; white-space: nowrap; }
+  .pill-checks-high { background: var(--pill-red-bg); border-color: var(--pill-red-border); color: var(--text-danger); }
+  .pill-decision { background: var(--bg-agent-subtle); border-color: var(--border-agent); color: var(--text-agent); gap: 4px; }
+  .pill-decision svg { width: 11px; height: 11px; opacity: .8; }
+  .pill-status-open { background: var(--bg-subtle); border-color: var(--border-default); color: var(--text-secondary); }
+  .pill-status-review { background: var(--bg-human-subtle); border-color: var(--blue-200); color: var(--text-human); }
+  .pill-status-done { background: var(--bg-success-subtle); border-color: var(--green-200); color: var(--text-success); }
+  .pill-status-locked { background: var(--bg-subtle); border-color: var(--border-subtle); color: var(--text-subtlest); }
+  .pill-status-pending { background: var(--bg-warning-subtle); border-color: var(--border-warning); color: var(--text-warning); }
+
+  .card { background: var(--bg-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+    padding: var(--space-5); margin-bottom: var(--space-5); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); gap: var(--space-3); flex-wrap: wrap;}
+  .card-title { display: flex; align-items: center; gap: 8px; font-size: var(--text-h5); font-weight: var(--weight-semibold); margin: 0; }
+  .card-title svg { width: 16px; height: 16px; color: var(--icon-subtle); flex-shrink: 0; }
+  .card-sub { font-size: var(--text-xs); color: var(--text-subtlest); margin: 2px 0 0; }
+  .card-actions { display: flex; gap: var(--space-2); }
+
+  .chart-card svg { width: 100%; height: auto; display: block; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-secondary); }
+  .legend-swatch { width: 14px; height: 0; border-top-width: 2.5px; border-top-style: solid; flex-shrink: 0; }
+  .legend-swatch.dashed { border-top-style: dashed; }
+
+  .btn-primary { background: var(--bg-brand-bold); color: var(--text-inverse); border: none; border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4); font-weight: var(--weight-medium); transition: background var(--motion-fast) var(--ease-standard);
+    display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary:hover { background: var(--bg-brand-bold-hovered); }
+  .btn-primary[disabled] { opacity: .5; cursor: default; }
+  .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+  .btn-secondary { background: transparent; border: 1px solid var(--border-default); color: var(--text-secondary);
+    padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); font-weight: var(--weight-medium); }
+  .btn-secondary:hover { background: var(--bg-subtle-hovered); }
+  .btn-secondary[disabled] { opacity: .5; cursor: default; }
+  .btn-outline-sm { background: var(--bg-default); border: 1px solid var(--border-default); color: var(--text-secondary);
+    font-size: var(--text-sm); font-weight: var(--weight-medium); padding: 6px var(--space-3); border-radius: var(--radius-sm);
+    display: inline-flex; align-items: center; gap: 6px; }
+  .btn-outline-sm:hover { background: var(--bg-subtle-hovered); }
+  .btn-outline-sm.on { background: var(--neutral-dark-100); color: var(--neutral-dark-1100); border-color: var(--neutral-dark-100); }
+  .btn-outline-sm svg { width: 13px; height: 13px; }
+
+  .step-result { font-size: var(--text-sm); padding: var(--space-3); border-radius: var(--radius-sm); display: none; }
+  .step-result.show { display: flex; align-items: flex-start; gap: 6px; }
+  .step-result.success { background: var(--bg-success-subtle); color: var(--text-success); }
+  .step-result.warn { background: var(--bg-warning-subtle); color: var(--text-warning); }
+  .step-result.danger { background: var(--bg-danger-subtle); color: var(--text-danger); }
+  .step-result svg { width: 14px; height: 14px; margin-top: 2px; flex-shrink: 0; }
+
+  .sub-locked-note { font-size: var(--text-xs); color: var(--text-subtlest); font-style: italic; }
+  .sub-locked-note .note-icon { display: inline-flex; vertical-align: -2px; margin-right: 3px; }
+  .sub-locked-note .note-icon svg { width: 11px; height: 11px; }
+
+  .toast { position: fixed; bottom: var(--space-6); right: var(--space-6); background: var(--bg-default);
+    border: 1px solid var(--border-subtle); box-shadow: var(--elev-raised); border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4); display: flex; gap: var(--space-2); align-items: center;
+    transform: translateY(16px); opacity: 0; pointer-events: none; transition: all var(--motion-base) var(--ease-standard); z-index: 60;
+    max-width: 340px; font-size: var(--text-sm); }
+  .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .toast svg { width: 16px; height: 16px; color: var(--text-success); flex-shrink: 0; }
+
+  /* ---- Coach panel / instructions rail (right column) ---- */
+  .coach { display: flex; flex-direction: column; gap: var(--space-4); position: sticky; top: var(--space-6);
+    align-self: start; max-height: calc(100vh - var(--space-6) * 2); overflow-y: auto; min-width: 0; }
+
+  .instructions-toggle { display: none; align-items: center; gap: 6px; background: var(--bg-default);
+    border: 1.5px solid var(--border-emphasis); color: var(--text-secondary); font-size: var(--text-sm);
+    font-weight: var(--weight-medium); padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+    min-height: 44px; margin-left: auto; flex-shrink: 0; }
+  .instructions-toggle:hover { background: var(--bg-subtle-hovered); color: var(--text-primary); border-color: var(--text-primary); }
+  .instructions-toggle svg { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+
+  .coach-backdrop { display: none; position: fixed; inset: 0; z-index: 190;
+    background: color-mix(in oklab, var(--neutral-light-1100), transparent 55%); }
+  .coach-backdrop[hidden] { display: none !important; }
+  .coach-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .coach-title { font-size: var(--text-h5); font-weight: var(--weight-semibold); margin: 0; }
+  .coach-top-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+  .reset-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--bg-default); border: 1.5px solid var(--border-emphasis); color: var(--text-secondary);
+    font-size: var(--text-sm); font-weight: var(--weight-medium); padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md); min-height: 44px; min-width: 44px;
+    transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard); }
+  .reset-btn:hover { background: var(--bg-subtle-hovered); color: var(--text-primary); border-color: var(--text-primary); }
+  .reset-btn:active { background: var(--bg-selected); }
+  .reset-btn .reset-icon { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+  .reset-btn.armed, .reset-btn.armed:hover { background: var(--bg-danger-subtle); border-color: var(--text-danger); color: var(--text-danger); }
+  .coach-close { all: unset; box-sizing: border-box; display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--radius-md); color: var(--text-secondary); cursor: pointer; flex-shrink: 0; }
+  .coach-close:hover { background: var(--bg-subtle-hovered); color: var(--text-primary); }
+  .coach-close svg { width: 18px; height: 18px; display: block; }
+
+  /* Below MOBILE_BP (680px) a fixed two-column grid no longer fits: the instructions panel
+     becomes a collapsible drawer anchored to the RIGHT edge of the viewport (never the
+     bottom), opened via the visible "Instructions" toggle button in the topbar. */
+  @media (max-width: 680px) {
+    .instructions-toggle { display: inline-flex; }
+    .coach {
+      position: fixed; top: 0; right: 0; bottom: 0; left: auto; z-index: 200;
+      width: min(88vw, 360px); max-height: none; height: 100%;
+      background: var(--bg-default); border-left: 1px solid var(--border-subtle);
+      box-shadow: var(--elev-raised); padding: var(--space-5) var(--space-4);
+      margin: 0; border-radius: 0;
+      transform: translateX(100%);
+      transition: transform var(--motion-base) var(--ease-standard);
+      overflow-y: auto;
+    }
+    .coach.drawer-open { transform: translateX(0); }
+    .coach-close { display: inline-flex; }
+    .coach-backdrop { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { .coach { transition: none; } }
+
+  .progress-track { height: 5px; background: var(--bg-subtle); border-radius: var(--radius-pill); overflow: hidden; margin-top: -4px; }
+  .progress-fill { height: 100%; width: 0%; background: var(--bg-brand-bold); border-radius: var(--radius-pill);
+    transition: width var(--motion-base) var(--ease-standard); }
+  @keyframes step-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--bg-brand-bold), transparent 55%); }
+    50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--bg-brand-bold), transparent 85%); } }
+  .step-badge.active { animation: step-pulse 2.2s var(--ease-standard) infinite; }
+  @media (prefers-reduced-motion: reduce) { .step-badge.active { animation: none; } }
+
+  .step-card { background: var(--bg-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;
+    transition: opacity var(--motion-base) var(--ease-standard); }
+  .step-card.locked { opacity: .5; }
+  .step-head { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); width: 100%; background: none; border: none; text-align: left; }
+  .step-card.unlocked .step-head { cursor: pointer; }
+  .step-badge { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: var(--weight-semibold); font-size: var(--text-sm); background: var(--bg-subtle); color: var(--text-subtlest); flex-shrink: 0; margin-top: 1px; }
+  .step-badge.active { background: var(--bg-brand-bold); color: var(--text-inverse); }
+  .step-badge.complete { background: var(--green-100); color: var(--text-brand); }
+  .step-badge svg { width: 13px; height: 13px; flex-shrink: 0; display: block; }
+  .step-title { font-weight: var(--weight-semibold); font-size: var(--text-base); margin: 0; }
+  .step-sub { font-size: var(--text-xs); color: var(--text-subtlest); margin-top: 2px; }
+  .step-chevron { margin-left: auto; color: var(--text-subtlest); transition: transform var(--motion-fast) var(--ease-standard); flex-shrink: 0; }
+  .step-chevron svg { width: 14px; height: 14px; }
+  .step-card.open .step-chevron { transform: rotate(180deg); }
+  .step-body { padding: 0 var(--space-4) var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+  .step-body[hidden] { display: none; }
+  .step-instructions { font-size: var(--text-sm); color: var(--text-secondary); margin: 0; }
+
+  .quiz-row { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+  .quiz-q { font-size: var(--text-sm); font-weight: var(--weight-medium); margin: 0 0 6px; }
+  .quiz-choices { display: flex; gap: 8px; margin-bottom: 4px; }
+  .quiz-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px var(--space-4); min-height: 36px; border: 1.5px solid var(--border-default);
+    border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; }
+  .quiz-btn:hover { background: var(--bg-subtle-hovered); }
+  .quiz-btn svg { width: 13px; height: 13px; flex-shrink: 0; display: block; }
+  .quiz-btn.correct { border-color: var(--green-300); background: var(--bg-success-subtle); color: var(--text-success); font-weight: var(--weight-semibold); }
+  .quiz-btn.wrong { border-color: var(--red-300); background: var(--bg-danger-subtle); color: var(--text-danger); font-weight: var(--weight-semibold); }
+  .quiz-btn.selected { border-color: var(--border-focused); background: var(--bg-subtle-hovered); }
+
+  .micro-steps { display: flex; flex-direction: column; gap: var(--space-2); }
+  .micro-step { display: flex; align-items: flex-start; gap: 8px; font-size: var(--text-sm); color: var(--text-subtlest); }
+  .micro-step .ms-box { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex;
+    align-items: center; justify-content: center; border: 1.5px solid var(--border-default); color: transparent; }
+  .micro-step .ms-box svg { width: 9px; height: 9px; }
+  .micro-step.done .ms-box { background: var(--bg-brand-bold); border-color: transparent; color: var(--text-inverse); }
+  .micro-step.done { color: var(--text-subtlest); text-decoration: line-through; text-decoration-color: var(--border-default); }
+  .micro-step.active { color: var(--text-primary); font-weight: var(--weight-medium); }
+  .micro-step.active .ms-box { border-color: var(--border-focused); border-width: 2px; }
+
+  .debrief-card { background: var(--bg-default); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-3); }
+  .debrief-card h3 { margin: 0; font-size: var(--text-base); font-weight: var(--weight-semibold); }
+  .model-answer { background: var(--bg-subtle); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--text-sm);
+    color: var(--text-secondary); display: none; }
+  .model-answer.show { display: block; }
+  .reveal-link { all: unset; color: var(--text-brand); font-size: var(--text-xs); font-weight: var(--weight-medium); cursor: pointer; text-decoration: underline; }
+
+  .complete-banner { background: var(--bg-success-subtle); border: 1px solid var(--green-200); color: var(--text-success);
+    padding: var(--space-4); border-radius: var(--radius-md); text-align: center; font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+  .complete-banner p { margin: 4px 0 0; font-weight: var(--weight-regular); color: var(--text-secondary); }
+  .complete-banner .next-lesson { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--green-200);
+    font-weight: var(--weight-semibold); color: var(--text-success); }
+
+  .field { padding: 7px var(--space-3); border: 1px solid var(--border-input); background: var(--bg-input);
+    border-radius: var(--radius-sm); color: var(--text-primary); width: 100%; }
+  textarea.field { min-height: 70px; resize: vertical; line-height: 1.4; }
+  .word-note { font-size: var(--text-xs); color: var(--text-subtlest); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+  /* ════════════════════════ Forecast Edit Screen ════════════════════════ */
+  .fe-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .fe-row { display: flex; flex: 1; min-width: 0; }
+  @media (max-width: 900px) { .fe-row { flex-direction: column; } }
+  .fe-sidebar { width: 230px; flex-shrink: 0; border-right: 1px solid var(--border-subtle); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-4); overflow-y: auto; }
+  @media (max-width: 900px) { .fe-sidebar { display: none; } }
+  .sku-id { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-secondary); word-break: break-all; }
+  .sidebar-sec { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+  .sidebar-sec-head { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .sidebar-sec-title { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: .03em;
+    color: var(--text-secondary); text-transform: uppercase; }
+  .sidebar-sec-head svg { width: 13px; height: 13px; color: var(--text-subtlest); transition: transform var(--motion-fast) var(--ease-standard); }
+  .sidebar-sec.open .sidebar-sec-head svg { transform: rotate(180deg); }
+  .sidebar-sec-body { margin-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+  .sidebar-sec-body[hidden] { display: none; }
+  .sidebar-field-label { font-size: var(--text-xs); color: var(--text-subtlest); margin: 0 0 2px; }
+  .sidebar-field-value { font-size: var(--text-sm); color: var(--text-primary); margin: 0; }
+  .agent-note { font-size: var(--text-xs); color: var(--text-brand); margin: 0; }
+
+  .fe-main { flex: 1; min-width: 0; padding: var(--space-6); padding-bottom: 76px; }
+
+  .legend-chips { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 var(--space-5);
+    font-size: var(--text-xs); color: var(--text-subtlest); }
+  .legend-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .legend-chip .shape { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; flex-shrink: 0; }
+  .legend-chip .shape.filled { background: currentColor; }
+  .legend-chip.c-hist { color: var(--text-subtlest); }
+  .legend-chip.c-cur { color: var(--text-brand); }
+  .legend-chip.c-edit { color: var(--blue-600); }
+  .legend-chip.c-agent { color: var(--text-agent); }
+
+  .fe-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); margin-bottom: var(--space-5); }
+  table.fe-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: var(--text-sm); }
+  table.fe-table th, table.fe-table td { padding: 8px var(--space-3); border-bottom: 1px solid var(--border-subtle);
+    text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.fe-table thead th { background: var(--bg-subtle); font-size: var(--text-xs); text-transform: uppercase;
+    letter-spacing: .02em; color: var(--text-secondary); font-weight: var(--weight-semibold); }
+  table.fe-table th:first-child, table.fe-table td:first-child { text-align: left; position: sticky; left: 0; background: var(--bg-default);
+    min-width: 150px; box-shadow: 8px 0 8px -8px color-mix(in oklab, var(--text-primary), transparent 92%); }
+  table.fe-table thead th:first-child { background: var(--bg-subtle); }
+  table.fe-table td.row-label { font-weight: var(--weight-medium); color: var(--text-secondary); }
+  table.fe-table tr.group-row td { background: var(--bg-subtle); font-weight: var(--weight-semibold); color: var(--text-primary);
+    text-transform: uppercase; font-size: var(--text-xs); letter-spacing: .02em; text-align: left; cursor: pointer; }
+  table.fe-table tr.group-row td:first-child { position: static; box-shadow: none; }
+  table.fe-table td.col-today { background: var(--surface-row-highlight); }
+  table.fe-table td.target-cell { position: relative; }
+  .cell-btn { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 4px 6px; border-radius: var(--radius-sm);
+    cursor: pointer; border: 1.5px dashed var(--border-bold); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .cell-btn:hover { background: var(--bg-subtle-hovered); }
+  .cell-btn.done { border-style: solid; border-color: var(--green-300); background: var(--bg-success-subtle); color: var(--text-success); font-weight: var(--weight-semibold); }
+  .corner-flag { position: absolute; top: 2px; right: 2px; width: 0; height: 0; border-style: solid; border-width: 0 9px 9px 0; }
+  .corner-flag.flag-edit { border-color: transparent var(--blue-500) transparent transparent; }
+  .corner-flag.flag-label { border-color: transparent var(--text-agent) transparent transparent; }
+  tr.row-dim td { color: var(--text-subtlest); }
+
+  /* ---- Instant custom tooltip for labeled/overridden cells (native title is slow + easy to miss) ---- */
+  td.target-cell[data-tooltip] { overflow: visible; }
+  td.target-cell[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+    transform: translateX(-50%) translateY(4px); background: var(--text-primary); color: var(--bg-default);
+    font-size: var(--text-xs); font-weight: var(--weight-regular); line-height: 1.4; padding: 7px 10px; border-radius: var(--radius-sm);
+    white-space: normal; width: max-content; max-width: 230px; box-shadow: var(--elev-raised); z-index: 60;
+    pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
+  td.target-cell[data-tooltip]:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+  .bottom-actionbar { position: sticky; bottom: 0; left: 0; right: 0; background: var(--bg-default); border-top: 1px solid var(--border-subtle);
+    padding: var(--space-3) var(--space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); z-index: 10; min-width: 0; }
+  .bottom-actionbar .btn-primary { flex-shrink: 0; white-space: nowrap; }
+  .bottom-actionbar > .pill { flex-shrink: 0; }
+  @media (max-width: 420px) {
+    .bottom-actionbar { flex-direction: column; align-items: stretch; padding: var(--space-3) var(--space-4); }
+  }
+
+  .activity-logs-sub { font-size: var(--text-sm); color: var(--text-subtlest); margin: 2px 0 0; }
+  .log-group { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-top: var(--space-3); overflow: hidden; }
+  .log-group-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); cursor: pointer; background: var(--bg-default); }
+  .log-group-head h4 { margin: 0; font-size: var(--text-base); font-weight: var(--weight-semibold); }
+  .log-count { font-size: var(--text-xs); font-weight: var(--weight-medium); background: var(--bg-subtle); color: var(--text-secondary);
+    border: 1px solid var(--border-subtle); padding: 2px var(--space-2); border-radius: var(--radius-pill); }
+  .log-group-head svg.chev { margin-left: auto; width: 13px; height: 13px; color: var(--text-subtlest); transition: transform var(--motion-fast) var(--ease-standard); }
+  .log-group.open .chev { transform: rotate(180deg); }
+  .log-table-wrap { overflow-x: auto; border-top: 1px solid var(--border-subtle); }
+  .log-table-wrap[hidden] { display: none; }
+  table.log-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: var(--text-sm); }
+  table.log-table th, table.log-table td { padding: var(--space-2) var(--space-3); text-align: left; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+  table.log-table th { background: var(--bg-subtle); font-size: var(--text-xs); text-transform: uppercase; color: var(--text-secondary); font-weight: var(--weight-semibold); }
+  table.log-table td.wrap { white-space: normal; max-width: 220px; }
+  .tag-chip { display: inline-flex; background: var(--bg-success-subtle); color: var(--text-success); border: 1px solid var(--green-200);
+    font-size: var(--text-xs); font-weight: var(--weight-medium); padding: 2px 9px; border-radius: var(--radius-pill); }
+  .empty-log { padding: var(--space-4); font-size: var(--text-sm); color: var(--text-subtlest); font-style: italic; }
+
+  /* ---- Dialogs (Edit Forecast / Label Cell) ---- */
+  .dialog-backdrop { position: fixed; inset: 0; background: color-mix(in oklab, var(--neutral-light-1100), transparent 45%);
+    display: flex; align-items: flex-start; justify-content: center; padding: var(--space-6) var(--space-4); z-index: 100; overflow-y: auto; }
+  .dialog-backdrop[hidden] { display: none; }
+  .dialog-panel { width: 100%; max-width: 760px; background: var(--bg-default); border-radius: var(--radius-lg);
+    box-shadow: var(--elev-raised); margin: auto; }
+  .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; padding: var(--space-5) var(--space-5) var(--space-3); gap: var(--space-3); }
+  .dialog-title { margin: 0; font-size: var(--text-h4); font-weight: var(--weight-semibold); }
+  .dialog-sub { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-subtlest); }
+  .dialog-close { all: unset; cursor: pointer; color: var(--text-subtlest); padding: 2px; }
+  .dialog-close svg { width: 18px; height: 18px; display: block; }
+  .dialog-body { padding: 0 var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+  .dialog-footer { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--border-subtle); }
+
+  .dlg-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-sm); }
+  .dlg-table th, .dlg-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-subtle); text-align: left; }
+  .dlg-table tr:last-child td { border-bottom: none; }
+  .dlg-table th { background: var(--bg-subtle); width: 42%; color: var(--text-secondary); font-weight: var(--weight-medium); }
+  .dlg-table tr.dlg-head-row th, .dlg-table tr.dlg-head-row td { background: var(--surface-row-highlight); font-weight: var(--weight-semibold); color: var(--text-primary); }
+  .dlg-table input.value-input { width: 120px; }
+
+  .dlg-toprow { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+  .dlg-selected-pill { background: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    font-size: var(--text-xs); font-weight: var(--weight-medium); padding: 4px var(--space-3); border-radius: var(--radius-pill); white-space: nowrap; }
+  .dlg-toprow .change-type-wrap { display: flex; align-items: center; gap: 8px; }
+  .dlg-toprow .change-type-wrap select { max-width: 220px; }
+  .dlg-toprow .spacer { flex: 1; }
+  .agg-pin-toggle { display: flex; align-items: center; gap: 10px; font-size: var(--text-xs); }
+  .agg-pin-toggle .ap-label { color: var(--text-subtlest); }
+  .agg-pin-toggle .ap-active { color: var(--text-primary); font-weight: var(--weight-semibold); }
+
+  .cdp-box { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+  .cdp-head { display: flex; align-items: center; gap: 8px; padding: var(--space-3); background: var(--bg-subtle); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+  .cdp-head svg { width: 13px; height: 13px; color: var(--text-subtlest); }
+  .cdp-head .expand-all { margin-left: auto; font-size: var(--text-xs); color: var(--text-brand); font-weight: var(--weight-medium); }
+  .cdp-search { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+  .cdp-row { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--text-secondary); }
+  .cdp-row b { color: var(--text-primary); }
+
+  .selected-cell-box { background: var(--bg-subtle); border-radius: var(--radius-md); padding: var(--space-3); font-size: var(--text-sm); }
+  .selected-cell-box .pct-left { color: var(--text-success); font-weight: var(--weight-semibold); }
+
+  .form-row label.form-label { display: block; font-size: var(--text-sm); font-weight: var(--weight-medium); margin-bottom: 6px; }
+  .form-row label.form-label .req { color: var(--text-danger); }
+  .attr-row { display: flex; gap: 8px; }
+  .attr-row select.field { width: 90px; flex-shrink: 0; }
+
+  .reason-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+  @media (max-width: 620px) { .reason-grid { grid-template-columns: repeat(2, 1fr); } }
+  .reason-card { display: flex; gap: 8px; align-items: flex-start; border: 1.5px solid var(--border-default); border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3); cursor: pointer; }
+  .reason-card:hover { background: var(--bg-subtle-hovered); }
+  .reason-card.checked { border-color: var(--border-focused); background: var(--bg-success-subtle); }
+  .reason-card input { margin-top: 3px; accent-color: var(--green-700); flex-shrink: 0; }
+  .reason-card .rc-label { font-size: var(--text-sm); font-weight: var(--weight-medium); margin: 0; }
+  .reason-card .rc-sub { font-size: var(--text-xs); color: var(--text-subtlest); margin: 1px 0 0; }
+
+  .confidence-wrap input[type="range"] { width: 100%; accent-color: var(--green-700); }
+  .confidence-scale { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--text-subtlest); margin-top: 2px; }
+  .confidence-value { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-brand); }
+</style>
+</head>
+<body>
+
+<h1 class="visually-hidden">Daybreak — Complete a Decision: Try It Yourself</h1>
+
+<div class="topbar">
+  <svg class="brand-mark" role="img" aria-label="Daybreak" viewBox="0 0 130.15 130.1" xmlns="http://www.w3.org/2000/svg"><circle cx="65.08" cy="65.05" r="46.09" fill="#39B15A"/><path d="M85.36,69.21h-40.57c0-5.6,2.27-10.67,5.94-14.34h0c3.67-3.67,8.74-5.94,14.34-5.94s10.67,2.27,14.34,5.94h0c3.67,3.67,5.94,8.74,5.94,14.34Z" fill="#FFFFFF"/><path d="M111.17,65.04h0c0,25.46-20.63,46.1-46.09,46.1s-46.09-20.64-46.09-46.09h0s92.18,0,92.18,0Z" fill="#067E27"/></svg>
+  <div class="brand-text">
+    <span class="brand-name">Daybreak</span>
+    <span class="activity-name">Try It Yourself — Complete a Decision</span>
+  </div>
+  <div class="topbar-stepper" id="topStepper"></div>
+  <button class="instructions-toggle" id="instructionsToggle" aria-expanded="false" aria-controls="coachPanel">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span>Instructions</span>
+  </button>
+</div>
+
+<div class="layout">
+  <div class="product-frame">
+    <div class="rail">
+      <svg class="rail-mark" role="img" aria-label="Daybreak" viewBox="0 0 130.15 130.1" xmlns="http://www.w3.org/2000/svg"><circle cx="65.08" cy="65.05" r="46.09" fill="#39B15A"/><path d="M85.36,69.21h-40.57c0-5.6,2.27-10.67,5.94-14.34h0c3.67-3.67,8.74-5.94,14.34-5.94s10.67,2.27,14.34,5.94h0c3.67,3.67,5.94,8.74,5.94,14.34Z" fill="#FFFFFF"/><path d="M111.17,65.04h0c0,25.46-20.63,46.1-46.09,46.1s-46.09-20.64-46.09-46.09h0s92.18,0,92.18,0Z" fill="#067E27"/></svg>
+      <button class="rail-btn" id="railCycle" title="Cycle Reports (not part of this activity)" aria-label="Cycle Reports" tabindex="-1">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+      </button>
+      <button class="rail-btn active" id="railWorklist" title="Demand Worklist" aria-label="Demand Worklist">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <button class="rail-btn inert" title="Chats (not part of this activity)" aria-label="Chats" tabindex="-1">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </button>
+      <button class="rail-btn inert" title="Knowledge &amp; Rules (not part of this activity)" aria-label="Knowledge &amp; Rules" tabindex="-1">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </button>
+      <div class="rail-spacer"></div>
+      <div class="rail-divider"></div>
+      <div class="rail-avatar" title="You">ME</div>
+    </div>
+    <div class="screen" id="screen"></div>
+    <div class="hint-layer" id="hintLayer" aria-live="polite" role="status"></div>
+  </div>
+
+  <div class="coach" id="coachPanel">
+    <div class="coach-top">
+      <h2 class="coach-title">Your turn</h2>
+      <div class="coach-top-actions">
+        <button class="reset-btn" id="resetBtn" aria-label="Reset activity">
+          <svg class="reset-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <span>Reset activity</span>
+        </button>
+        <button class="coach-close" id="coachClose" aria-label="Close instructions panel">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="stepsContainer"></div>
+    <div class="debrief-card" id="debriefCard" style="display:none"></div>
+    <div class="complete-banner" id="completeBanner" style="display:none">
+      ✓ Activity complete
+      <p>You opened a flagged item's Forecast Edit Screen, overrode the forecast signal with a reason, labeled the history signal with context, and confirmed what Submit does (and doesn't) commit.</p>
+      <p class="next-lesson">Thanks for trying this simulation! Select <strong>Reset activity</strong> to run it again.</p>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="editDialog" hidden></div>
+<div class="dialog-backdrop" id="labelDialog" hidden></div>
+<div class="coach-backdrop" id="coachBackdrop" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- SCORM 2004 wrapper (no-ops gracefully outside an LMS) ---------------- */
+  var scormAPI = null;
+  var scormInitialized = false;
+  var scormSessionStart = null;
+  function findAPI2004(win) {
+    var tries = 0;
+    while (win && !win.API_1484_11 && win.parent && win.parent !== win && tries < 10) { win = win.parent; tries++; }
+    if (win && win.API_1484_11) return win.API_1484_11;
+    return null;
+  }
+  function findAPI2004FromOpener() {
+    try {
+      if (window.opener && !window.opener.closed) return findAPI2004(window.opener);
+    } catch (e) {}
+    return null;
+  }
+  function scormTimeInterval(ms) {
+    var totalSeconds = Math.max(0, Math.round(ms / 1000));
+    var h = Math.floor(totalSeconds / 3600);
+    var m = Math.floor((totalSeconds % 3600) / 60);
+    var s = totalSeconds % 60;
+    return "PT" + h + "H" + m + "M" + s + "S";
+  }
+  function scormInit() {
+    try {
+      scormAPI = findAPI2004(window) || findAPI2004FromOpener();
+      if (scormAPI) {
+        var ok = scormAPI.Initialize("");
+        if (ok === "true" || ok === true) {
+          scormInitialized = true;
+          scormSessionStart = Date.now();
+          var status = scormAPI.GetValue("cmi.completion_status");
+          if (status === "" || status === "unknown" || status === "not attempted") {
+            scormAPI.SetValue("cmi.completion_status", "incomplete");
+          }
+          scormAPI.Commit("");
+        }
+      }
+    } catch (e) {}
+  }
+  function scormComplete() {
+    try {
+      if (scormAPI && scormInitialized) {
+        scormAPI.SetValue("cmi.completion_status", "completed");
+        scormAPI.SetValue("cmi.success_status", "passed");
+        scormAPI.SetValue("cmi.score.scaled", "1");
+        scormAPI.SetValue("cmi.score.raw", "100");
+        scormAPI.SetValue("cmi.score.min", "0");
+        scormAPI.SetValue("cmi.score.max", "100");
+        scormAPI.Commit("");
+      }
+    } catch (e) {}
+  }
+  function scormIncomplete() {
+    try {
+      if (scormAPI && scormInitialized) {
+        scormAPI.SetValue("cmi.completion_status", "incomplete");
+        scormAPI.SetValue("cmi.success_status", "unknown");
+        scormAPI.Commit("");
+      }
+    } catch (e) {}
+  }
+  function scormTerminate() {
+    try {
+      if (scormAPI && scormInitialized) {
+        if (scormSessionStart) scormAPI.SetValue("cmi.session_time", scormTimeInterval(Date.now() - scormSessionStart));
+        scormAPI.Commit("");
+        scormAPI.Terminate("");
+        scormInitialized = false;
+      }
+    } catch (e) {}
+  }
+  window.addEventListener("beforeunload", scormTerminate);
+
+  /* ---------------- Icons ---------------- */
+  var checkIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  var xIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>';
+  var warnIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  var infoIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+  var chevronIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var arrowLeftIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+  var decisionPillIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>';
+  var editIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+  var tagIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L13.42 20.58a2 2 0 0 1-2.83 0L2.59 12.58A2 2 0 0 1 2 11.17V4a2 2 0 0 1 2-2h7.17a2 2 0 0 1 1.41.59l7.99 8a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>';
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmt(n) { return (n === null || n === undefined || n === "-") ? "-" : Number(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  /* ---------------- Scenario data ---------------- */
+  var DATES = ["06/06/26","06/13/26","06/20/26","06/27/26","07/04/26","07/11/26","07/18/26","07/25/26","08/01/26","08/08/26"];
+  var TODAY_IDX = 4;
+  var OVERRIDE_IDX = 5;   // 07/11/26 — Daybreak Pending / Machine Forecast (the forecast signal)
+  var LABEL_IDX = 2;      // 06/20/26 — This Year Actuals (the history signal)
+
+  var ITEM = {
+    sku: "SKU-83410",
+    product: "Meadowbrook Greek Yogurt, 6-pk",
+    site: "Site 0255 – Great Lakes DC",
+    meta: "Trending item · Weekly cadence",
+    unitCost: "$3.40",
+    hierarchy: "UPC_6a19ffe2 > PF_c04b7a21",
+    partSite: "Nk2Qz0 - MD9FgQ==",
+    longDesc: "DESC_83410yog6",
+    failedChecks: ["History Anchoring: +68% deviation (Threshold: ±60%)", "Trend Consistency: +34% deviation (Threshold: ±80%)"],
+    dollarImpact: "$2,980/mo",
+    pct: -12,
+    rows: {
+      prevSubmitted: ["-","-","-","-","-","-","-","-","-","-"],
+      daybreakPending: [612.40,598.10,1240.00,574.30,705.95,640.00,668.00,712.00,695.00,730.00],
+      manualEdits: ["-","-","-","-","-","-","-","-","-","-"],
+      machineForecast: [612.40,598.10,1240.00,574.30,705.95,640.00,668.00,712.00,695.00,730.00],
+      customerForecast: [600.00,605.00,1190.00,590.00,690.00,655.00,680.00,700.00,710.00,720.00],
+      lastYearActuals: [540.00,610.00,590.00,580.00,560.00,600.00,615.00,630.00,640.00,650.00],
+      thisYearActuals: [580.00,615.00,2150.00,595.00,560.00,"-","-","-","-","-"],
+      myOVS: ["-","-","-","-","-","-","-","-","-","-"],
+      agentDQS: ["-","-","-","-","-","-","-","-","-","-"],
+      customerDQS: ["-","-","-","-","-","-","-","-","-","-"]
+    }
+  };
+
+  var CHANGE_TYPES = ["Override Gross Value", "Increase by Percentage", "Increase by Amount", "Decrease by Percentage", "Decrease by Amount"];
+  var REASON_TAGS = [
+    { key: "promo", label: "Promo", sub: "Temporary price/volume lift" },
+    { key: "oneTime", label: "One-Time Order", sub: "Non-recurring request" },
+    { key: "lto", label: "LTO", sub: "Products on allocation" },
+    { key: "npi", label: "NPI", sub: "New product intro / special order transition" },
+    { key: "eol", label: "EOL", sub: "Product being discontinued" },
+    { key: "seasonal", label: "Seasonal", sub: "Holiday/seasonal spike" },
+    { key: "dataError", label: "Data Error", sub: "Duplicate orders, system glitch" },
+    { key: "invTransfer", label: "Inventory Transfer", sub: "DC-to-DC, not customer demand" },
+    { key: "serviceFailure", label: "Service Failure", sub: "Missed demand due to stockout" },
+    { key: "fillIn", label: "Fill-in", sub: "Customer order to fill demand normally supplied from another supplier" },
+    { key: "bizIncrease", label: "Business/Customer Increase", sub: "Gained customer, demand increase" },
+    { key: "bizDecrease", label: "Business/Customer Decrease", sub: "Lost customer, demand drop" }
+  ];
+
+  /* ---------------- State ---------------- */
+  var STORAGE_KEY = "daybreak-complete-a-decision-v1";
+  function defaultState() {
+    return {
+      screen: "worklist",          // worklist | decisioncard | forecast
+      openStep: 1,
+      step1Done: false, step2Done: false, step3Done: false, step4Done: false,
+      itemOpened: false,
+      cardOpened: false,
+      sidebarOpen: { sku: true, validation: false, agent: false, grp_dq: false, log_decision: false, log_labeling: false },
+      editMode: false,
+      labelMode: false,
+      editDialogOpen: false, editDialogStage: "value",
+      override: { newValue: null, changeType: "Override Gross Value", reasonTags: [], confidence: 50, commentary: "", savedPendingSubmit: false, submitted: false, editModeEnteredOnce: false, dialogOpenedOnce: false },
+      labelDialogOpen: false,
+      label: { reasonTag: "", attribution: "", attributionUnit: "%", context: "", saved: false, row: null, pendingRow: null, modeEnteredOnce: false, dialogOpenedOnce: false },
+      q1: null, q2: null, quizChecked: false,
+      debriefShown: false, scormDone: false
+    };
+  }
+  var state = defaultState();
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === "object") {
+      state = Object.assign(defaultState(), saved);
+      state.override = Object.assign(defaultState().override, saved.override || {});
+      state.label = Object.assign(defaultState().label, saved.label || {});
+      state.sidebarOpen = Object.assign(defaultState().sidebarOpen, saved.sidebarOpen || {});
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------------- Toast ---------------- */
+  var toastTimer = null;
+  function showToast(html) {
+    var t = document.getElementById("toast");
+    t.innerHTML = checkIcon + "<span>" + html + "</span>";
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3600);
+  }
+
+  /* ---------------- Top stepper ---------------- */
+  function renderTopStepper() {
+    var labels = ["Open", "Override", "Label", "Confirm"];
+    var el = document.getElementById("topStepper");
+    var html = "";
+    for (var i = 1; i <= 4; i++) {
+      var done = state["step" + i + "Done"];
+      var active = !done && currentDot() === i;
+      html += '<div class="dot-step ' + (done ? "complete" : active ? "active" : "") + '" title="Step ' + i + ": " + labels[i - 1] + '">' + (done ? checkIcon : i) + "</div>";
+      if (i < 4) html += '<div class="dot-line"></div>';
+    }
+    el.innerHTML = html;
+  }
+  function currentDot() {
+    if (!state.step1Done) return 1;
+    if (!state.step2Done) return 2;
+    if (!state.step3Done) return 3;
+    return 4;
+  }
+
+  /* ---------------- Chart ---------------- */
+  function chartSVG(dates, todayIdx, series) {
+    var w = 760, h = 220, padL = 14, padR = 14, padT = 16, padB = 24;
+    var allVals = [].concat(series.thisYearActuals, series.lastYearActuals, series.machineForecast, series.customerForecast, series.daybreakPending)
+      .filter(function (v) { return typeof v === "number"; });
+    var maxV = Math.max.apply(null, allVals) * 1.1;
+    var minV = Math.min.apply(null, allVals) * 0.85;
+    var stepX = (w - padL - padR) / (dates.length - 1);
+    function X(i) { return padL + i * stepX; }
+    function Y(v) { return padT + (1 - (v - minV) / (maxV - minV)) * (h - padT - padB); }
+    function linePts(arr) {
+      var pts = [];
+      arr.forEach(function (v, i) { if (typeof v === "number") pts.push(X(i).toFixed(1) + "," + Y(v).toFixed(1)); });
+      return pts.join(" ");
+    }
+    var gridLines = [0.25, 0.5, 0.75].map(function (f) {
+      var gy = (padT + f * (h - padT - padB)).toFixed(1);
+      return '<line x1="' + padL + '" y1="' + gy + '" x2="' + (w - padR) + '" y2="' + gy + '" stroke="var(--chart-threshold)" stroke-width="1"/>';
+    }).join("");
+    var dateLabels = dates.map(function (m, i) {
+      return '<text x="' + X(i).toFixed(1) + '" y="' + (h - 6) + '" font-size="11" text-anchor="middle" fill="var(--text-subtlest)">' + m + "</text>";
+    }).join("");
+    var pivotX = X(todayIdx).toFixed(1);
+    return (
+      '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Forecast chart">' +
+      gridLines +
+      '<line x1="' + pivotX + '" y1="' + padT + '" x2="' + pivotX + '" y2="' + (h - padB) + '" stroke="var(--chart-threshold)" stroke-width="1.5" stroke-dasharray="3,3"/>' +
+      '<text x="' + pivotX + '" y="' + (padT - 4) + '" font-size="11" text-anchor="middle" fill="var(--text-subtlest)">Today</text>' +
+      '<polyline points="' + linePts(series.lastYearActuals) + '" fill="none" stroke="var(--chart-history-ly)" stroke-width="2" stroke-dasharray="4,3"/>' +
+      '<polyline points="' + linePts(series.thisYearActuals) + '" fill="none" stroke="var(--chart-history-ty)" stroke-width="2.5"/>' +
+      '<polyline points="' + linePts(series.customerForecast) + '" fill="none" stroke="var(--chart-forecast-customer)" stroke-width="2.5" stroke-dasharray="5,4"/>' +
+      '<polyline points="' + linePts(series.machineForecast) + '" fill="none" stroke="var(--chart-machine-forecast)" stroke-width="2.5" stroke-dasharray="6,3"/>' +
+      '<polyline points="' + linePts(series.daybreakPending) + '" fill="none" stroke="var(--chart-forecast-daybreak)" stroke-width="2.5" stroke-dasharray="2,2"/>' +
+      dateLabels +
+      "</svg>"
+    );
+  }
+  function legendItem(color, dashed, label) {
+    return '<span class="legend-item"><span class="legend-swatch' + (dashed ? " dashed" : "") + '" style="border-top-color:' + color + ';"></span>' + label + "</span>";
+  }
+
+  /* ---------------- Worklist screen ---------------- */
+  function decisionPillHTML() {
+    return '<span class="pill pill-decision" title="Dawn has a suggested forecast for this item">' + decisionPillIcon + "Suggested</span>";
+  }
+  var FILLERS = [
+    { sku: "SKU-19042", product: "Harborline Cold Brew, 4-pk", site: "Site 0233 – Southeast DC", impact: "$1,410/mo", sub: "+6% vs baseline" },
+    { sku: "SKU-55861", product: "Summit Trail Mix, 10-ct", site: "Site 0188 – Pacific DC", impact: "$2,860/mo", sub: "-18% vs baseline" }
+  ];
+  function fillerRowHTML(f) {
+    return (
+      '<tr class="filler-row">' +
+      '<td><span class="pill pill-decision">' + decisionPillIcon + "Suggested</span></td>" +
+      "<td><div class=\"revenue-stack\"><span class=\"revenue-cell\" style=\"font-size:var(--text-sm);font-weight:var(--weight-semibold)\">" + f.product + '</span><span class="revenue-sub mono-id">' + f.sku + "</span></div></td>" +
+      "<td>" + f.site + "</td>" +
+      '<td><span class="pill pill-checks-high">2/4 Failed</span></td>' +
+      '<td class="num"><div class="revenue-stack"><span class="revenue-cell">' + f.impact + '</span><span class="revenue-sub">' + f.sub + "</span></div></td>" +
+      '<td><span class="pill pill-status-open">Pending</span></td>' +
+      '<td class="action-cell"><button class="action-btn outline" disabled title="Not part of this activity">Decision Card</button></td>' +
+      "</tr>"
+    );
+  }
+  function greetingText() {
+    var h = new Date().getHours();
+    if (h < 12) return "Good Morning";
+    if (h < 18) return "Good Afternoon";
+    return "Good Evening";
+  }
+  function itemRowHTML() {
+    var status = state.itemOpened
+      ? (state.override.submitted ? { cls: "pill-status-done", label: "Submitted" } : { cls: "pill-status-review", label: "In Review" })
+      : { cls: "pill-status-open", label: "Pending" };
+    return (
+      '<tr class="' + (state.itemOpened ? "active-row" : "") + '">' +
+      "<td>" + decisionPillHTML() + "</td>" +
+      '<td class="product-cell" id="openForecastCell" tabindex="0" role="button" title="Open the Forecast Edit Screen"><div class="revenue-stack"><span class="revenue-cell" style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">' + esc(ITEM.product) + '</span><span class="revenue-sub mono-id">' + ITEM.sku + "</span></div></td>" +
+      "<td>" + esc(ITEM.site) + "</td>" +
+      '<td><span class="pill pill-checks-high">' + ITEM.failedChecks.length + "/4 Failed</span></td>" +
+      '<td class="num"><div class="revenue-stack"><span class="revenue-cell">' + ITEM.dollarImpact + '</span><span class="revenue-sub">' + ITEM.pct + "% vs baseline</span></div></td>" +
+      '<td><span class="pill ' + status.cls + '">' + status.label + "</span></td>" +
+      '<td class="action-cell"><button class="action-btn" id="openDecisionCardBtn">Decision Card</button></td>' +
+      "</tr>"
+    );
+  }
+  function worklistHTML() {
+    return (
+      '<div class="screen-pad">' +
+      '<div class="sim-badge"><span class="dot"></span>Simulated environment</div>' +
+      '<div class="screen-header"><div><h2 class="screen-title">' + greetingText() + ", Learner</h2>" +
+      '<div class="screen-sub">Here’s what’s moving in your demand plan.</div></div></div>' +
+      '<div class="meta-pills"><span class="meta-pill">Current Cycle: Q3 2026</span><span class="meta-pill">Jul 1 – Sep 30, 2026</span></div>' +
+      '<h3 class="section-heading">Worklist</h3>' +
+      '<div class="worklist-tabs"><button class="worklist-tab active">Items Flagged (3)</button><button class="worklist-tab">All Items (28)</button></div>' +
+      '<div class="table-wrap"><table class="worklist"><thead><tr>' +
+      "<th>Decision</th><th>Product</th><th>Site</th><th>Failed Validations</th><th class=\"num\">Flagged Impact</th><th>Status</th><th class=\"action-cell\">Action</th>" +
+      "</tr></thead><tbody>" + itemRowHTML() + FILLERS.map(fillerRowHTML).join("") + "</tbody></table></div>" +
+      "</div>"
+    );
+  }
+  function wireWorklist() {
+    var btn = document.getElementById("openDecisionCardBtn");
+    if (btn) btn.addEventListener("click", openDecisionCard);
+    var cell = document.getElementById("openForecastCell");
+    if (cell) {
+      cell.addEventListener("click", openForecastScreen);
+      cell.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openForecastScreen(); } });
+    }
+  }
+  function openDecisionCard() {
+    state.screen = "decisioncard";
+    var firstTime = !state.cardOpened;
+    state.cardOpened = true;
+    save();
+    renderAll();
+    if (firstTime) showToast("Decision Card opened. Click Analyze Myself to continue to the Forecast Edit Screen.");
+  }
+  function openForecastScreen() {
+    state.screen = "forecast";
+    var firstTime = !state.itemOpened;
+    state.itemOpened = true;
+    if (firstTime) { state.step1Done = true; state.openStep = 2; }
+    save();
+    renderAll();
+    if (firstTime) showToast("Forecast Edit Screen opened. Step 1 complete — both signals are visible: the forecast (Daybreak Pending) and the history (This Year Actuals).");
+  }
+
+  /* ---------------- Decision Card screen ---------------- */
+  function decisionCardHTML() {
+    var r = ITEM.rows;
+    return (
+      '<div class="screen-pad">' +
+      '<div class="sim-badge"><span class="dot"></span>Simulated environment</div>' +
+      '<div class="back-link-bar"><button class="back-link" id="backToWorklistFromCard">' + arrowLeftIcon + "Back to Worklist</button></div>" +
+      '<div class="screen-header"><div><h2 class="screen-title">' + ITEM.sku + " · " + esc(ITEM.site) + "</h2>" +
+      '<div class="screen-sub">' + esc(ITEM.product) + " — " + esc(ITEM.meta) + "</div></div>" +
+      '<button class="btn-primary" id="analyzeMyselfBtn" style="flex-shrink:0;margin-top:26px">' + decisionPillIcon + "Analyze Myself</button>" +
+      "</div>" +
+      '<div class="meta-pills">' + decisionPillHTML() +
+      '<span class="meta-pill">' + ITEM.failedChecks.length + "/4 Failed Validations</span>" +
+      '<span class="meta-pill">' + ITEM.dollarImpact + " · " + ITEM.pct + "% vs baseline</span></div>" +
+
+      '<div class="card"><div class="card-head"><h3 class="card-title">' + warnIcon + "Why This Item Was Flagged</h3></div>" +
+      '<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">' +
+      ITEM.failedChecks.map(function (f) { return '<li style="display:flex;gap:6px;font-size:var(--text-sm);color:var(--text-secondary)"><span style="display:inline-flex;width:14px;height:14px;flex-shrink:0;margin-top:2px;color:var(--icon-warning)">' + warnIcon + "</span><span>" + esc(f) + "</span></li>"; }).join("") +
+      "</ul></div>" +
+
+      '<div class="card chart-card"><h3 class="card-title" style="margin-bottom:2px">Forecast Values (Units)</h3>' +
+      '<div class="card-sub" style="margin-bottom:var(--space-3)">Daybreak Pending vs. Machine Forecast, Customer Forecast, Last Year Actuals, and This Year Actuals</div>' +
+      chartSVG(DATES, TODAY_IDX, {
+        thisYearActuals: r.thisYearActuals,
+        lastYearActuals: r.lastYearActuals,
+        machineForecast: r.machineForecast,
+        customerForecast: r.customerForecast,
+        daybreakPending: r.daybreakPending
+      }) +
+      '<div class="chart-legend">' +
+      legendItem("var(--chart-history-ty)", false, "This Year Actuals") +
+      legendItem("var(--chart-history-ly)", true, "Last Year Actuals") +
+      legendItem("var(--chart-forecast-customer)", true, "Customer Forecast") +
+      legendItem("var(--chart-machine-forecast)", true, "Machine Forecast") +
+      legendItem("var(--chart-forecast-daybreak)", true, "Daybreak Pending") +
+      "</div></div>" +
+      "</div>"
+    );
+  }
+  function wireDecisionCard() {
+    var back = document.getElementById("backToWorklistFromCard");
+    if (back) back.addEventListener("click", function () { state.screen = "worklist"; save(); renderAll(); });
+    var analyze = document.getElementById("analyzeMyselfBtn");
+    if (analyze) analyze.addEventListener("click", openForecastScreen);
+  }
+
+  /* ---------------- Forecast Edit Screen: sidebar ---------------- */
+  function sidebarSectionHTML(key, title, bodyHTML) {
+    var open = state.sidebarOpen[key];
+    return (
+      '<div class="sidebar-sec ' + (open ? "open" : "") + '" data-sidebar-sec="' + key + '">' +
+      '<div class="sidebar-sec-head"><span class="sidebar-sec-title">' + title + "</span>" + chevronIcon + "</div>" +
+      '<div class="sidebar-sec-body" ' + (open ? "" : "hidden") + ">" + bodyHTML + "</div>" +
+      "</div>"
+    );
+  }
+  function fePills() {
+    return (
+      '<div class="legend-chips">' +
+      '<span class="legend-chip c-hist"><span class="shape"></span>Historical Periods</span>' +
+      '<span class="legend-chip c-cur"><span class="shape filled"></span>Current Period</span>' +
+      '<span class="legend-chip c-cur"><span class="shape filled"></span>Lag of Interest</span>' +
+      '<span class="legend-chip c-hist"><span class="shape"></span>Future Periods</span>' +
+      '<span class="legend-chip c-edit">&#9650; Agent Label</span>' +
+      '<span class="legend-chip c-agent">&#9660; DP Label (on History)</span>' +
+      "</div>"
+    );
+  }
+  function feSidebarHTML() {
+    return (
+      '<div class="fe-sidebar">' +
+      '<button class="back-link" id="backToWorklist" style="align-self:flex-start">' + arrowLeftIcon + "Back to Worklist</button>" +
+      '<div class="sku-id">' + ITEM.sku + "</div>" +
+      sidebarSectionHTML("sku", "SKU Details",
+        '<div><p class="sidebar-field-label">Hierarchy</p><p class="sidebar-field-value">' + ITEM.hierarchy + "</p></div>" +
+        '<div><p class="sidebar-field-label">Part - Site</p><p class="sidebar-field-value">' + ITEM.partSite + "</p></div>" +
+        '<div><p class="sidebar-field-label">Long Description</p><p class="sidebar-field-value">' + ITEM.longDesc + "</p></div>" +
+        '<div><p class="sidebar-field-label">Unit Cost</p><p class="sidebar-field-value">' + ITEM.unitCost + "</p></div>") +
+      sidebarSectionHTML("validation", "Validation Checks",
+        '<ul class="fail-list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">' +
+        ITEM.failedChecks.map(function (f) { return '<li style="display:flex;gap:6px;font-size:var(--text-xs);color:var(--text-secondary)"><span style="display:inline-flex;width:12px;height:12px;flex-shrink:0;margin-top:2px;color:var(--icon-warning)">' + warnIcon + "</span><span>" + esc(f) + "</span></li>"; }).join("") +
+        "</ul>") +
+      sidebarSectionHTML("agent", "Agent Decision",
+        '<p class="agent-note">Click a cell to view contribution and risk (not part of this activity).</p>') +
+      '<div class="sidebar-sec"><p class="sidebar-field-label" style="margin-bottom:6px">NOTES (0)</p><button class="btn-outline-sm" disabled>Add Note</button></div>' +
+      "</div>"
+    );
+  }
+  function wireSidebar() {
+    document.querySelectorAll("[data-sidebar-sec]").forEach(function (sec) {
+      sec.querySelector(".sidebar-sec-head").addEventListener("click", function () {
+        var key = sec.getAttribute("data-sidebar-sec");
+        state.sidebarOpen[key] = !state.sidebarOpen[key];
+        save();
+        renderScreen();
+      });
+    });
+  }
+
+  /* ---------------- Forecast Edit Screen: table ---------------- */
+  function rowHTML(label, values, opts) {
+    opts = opts || {};
+    var cells = values.map(function (v, i) {
+      var classes = [];
+      if (i === TODAY_IDX) classes.push("col-today");
+      var inner = (v === "-" || v === undefined) ? "-" : fmt(v);
+      if (opts.targetIdx === i) {
+        classes.push("target-cell");
+        var done = opts.doneCheck ? opts.doneCheck() : false;
+        var doneTitle = done && opts.doneTitle ? opts.doneTitle() : "";
+        inner = '<button class="cell-btn ' + (done ? "done" : "") + '" id="' + opts.targetId + '">' + (done ? fmt(opts.doneValue ? opts.doneValue() : v) : fmt(v)) + "</button>";
+        if (done && opts.flagClass) inner += '<span class="corner-flag ' + opts.flagClass + '"></span>';
+      }
+      var tooltipAttr = (opts.targetIdx === i && opts.doneCheck && opts.doneCheck() && opts.doneTitle) ? ' data-tooltip="' + esc(opts.doneTitle()) + '"' : "";
+      return '<td class="' + classes.join(" ") + '"' + tooltipAttr + ">" + inner + "</td>";
+    }).join("");
+    var subNote = opts.subNote ? '<div class="agent-note" style="margin-top:2px">' + opts.subNote + "</div>" : "";
+    return '<tr' + (opts.dim ? ' class="row-dim"' : '') + '><td class="row-label">' + label + subNote + "</td>" + cells + "</tr>";
+  }
+  function groupRowHTML(key, label) {
+    var open = state.sidebarOpen["grp_" + key] !== false;
+    return '<tr class="group-row" data-group="' + key + '"><td colspan="' + (DATES.length + 1) + '">' + label + ' <span style="display:inline-flex;width:11px;height:11px;vertical-align:-1px;transform:rotate(' + (open ? 180 : 0) + 'deg)">' + chevronIcon + "</span></td></tr>";
+  }
+  function feTableHTML() {
+    var r = ITEM.rows;
+    var overrideDone = function () { return state.override.submitted; };
+    var overrideVal = function () { return state.override.newValue; };
+    var labelDone = function () { return state.label.saved; };
+    var actualsOpen = state.sidebarOpen["grp_actuals"] !== false;
+    var dqOpen = state.sidebarOpen["grp_dq"] !== false;
+    var head = "<tr><th>Forecast Line</th>" + DATES.map(function (d, i) { return "<th class=\"" + (i === TODAY_IDX ? "col-today" : "") + "\">" + d + "</th>"; }).join("") + "</tr>";
+    var body =
+      rowHTML("Previous Submitted", r.prevSubmitted) +
+      rowHTML("Daybreak Pending", r.daybreakPending.map(function (v, i) { return i === OVERRIDE_IDX && state.override.submitted ? state.override.newValue : v; })) +
+      rowHTML("Manual Edits", r.manualEdits, { targetIdx: OVERRIDE_IDX, targetId: "overrideCellBtn", doneCheck: overrideDone, doneValue: overrideVal, flagClass: "flag-edit", flagTitle: "Manual override applied",
+        doneTitle: function () { return "Reason: " + state.override.reasonTags.map(reasonLabel).join(", ") + " — " + state.override.commentary; } }) +
+      rowHTML("Agent Decision", ["-","-","-","-","-","-","-","-","-","-"], { subNote: "Click a cell to view contribution and risk" }) +
+      rowHTML("Machine Forecast", r.machineForecast) +
+      rowHTML("Customer Forecast", r.customerForecast) +
+      groupRowHTML("actuals", "Actuals Details") +
+      (actualsOpen ? rowHTML("Last Year Actuals", r.lastYearActuals, { targetIdx: LABEL_IDX, targetId: "labelCellBtnLY", doneCheck: function () { return labelDone() && state.label.row === "Last Year Actuals"; }, flagClass: "flag-label", flagTitle: "Label applied",
+        doneTitle: function () { return "Reason: " + reasonLabel(state.label.reasonTag) + " — " + state.label.context; } }) +
+        rowHTML("This Year Actuals", r.thisYearActuals, { targetIdx: LABEL_IDX, targetId: "labelCellBtnTY", doneCheck: function () { return labelDone() && state.label.row === "This Year Actuals"; }, flagClass: "flag-label", flagTitle: "Label applied",
+        doneTitle: function () { return "Reason: " + reasonLabel(state.label.reasonTag) + " — " + state.label.context; } }) : "") +
+      groupRowHTML("dq", "Decision Quality") +
+      (dqOpen ? rowHTML("My OVS", r.myOVS, { dim: true }) + rowHTML("Agent DQS", r.agentDQS, { dim: true }) + rowHTML("Customer DQS", r.customerDQS, { dim: true }) : "");
+    return '<div class="fe-table-wrap"><table class="fe-table"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>";
+  }
+  function wireTable() {
+    document.querySelectorAll("tr.group-row").forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        var key = "grp_" + tr.getAttribute("data-group");
+        state.sidebarOpen[key] = state.sidebarOpen[key] === false ? true : false;
+        save();
+        renderScreen();
+      });
+    });
+    var ob = document.getElementById("overrideCellBtn");
+    if (ob) ob.addEventListener("click", function () { if (!state.override.submitted) openEditDialog(); });
+    var lbLY = document.getElementById("labelCellBtnLY");
+    if (lbLY) lbLY.addEventListener("click", function () { if (!state.label.saved) openLabelDialog("Last Year Actuals"); });
+    var lbTY = document.getElementById("labelCellBtnTY");
+    if (lbTY) lbTY.addEventListener("click", function () { if (!state.label.saved) openLabelDialog("This Year Actuals"); });
+  }
+
+  /* ---------------- Activity Logs ---------------- */
+  function decisionLogHTML() {
+    var open = state.sidebarOpen["log_decision"] !== false;
+    var hasEntry = state.override.submitted;
+    var rows = hasEntry ? (
+      '<table class="log-table"><thead><tr><th>Date/Time</th><th>Row</th><th>Time Period</th><th>Previous</th><th>New Value</th><th>Change Type</th><th>Reason Tag</th><th>Confidence</th><th>Commentary</th><th>User</th></tr></thead><tbody>' +
+      "<tr><td>" + nowString() + "</td><td>Manual Edits</td><td>" + DATES[OVERRIDE_IDX] + "</td><td>" + fmt(ITEM.rows.daybreakPending[OVERRIDE_IDX]) + "</td><td>" + fmt(state.override.newValue) + "</td><td>" + esc(state.override.changeType) + "</td>" +
+      "<td>" + state.override.reasonTags.map(function (k) { return '<span class="tag-chip">' + reasonLabel(k) + "</span>"; }).join(" ") + "</td><td>" + state.override.confidence + "</td><td class=\"wrap\">" + esc(state.override.commentary) + "</td><td>training_user</td></tr>" +
+      "</tbody></table>"
+    ) : '<div class="empty-log">No overrides submitted yet for this item.</div>';
+    return (
+      '<div class="log-group ' + (open ? "open" : "") + '" data-log="decision">' +
+      '<div class="log-group-head"><h4>Decision Log</h4><span class="log-count">' + (hasEntry ? 1 : 0) + " entries</span>" + chevronIcon.replace("<svg ", '<svg class="chev" ') + "</div>" +
+      '<div class="log-table-wrap" ' + (open ? "" : "hidden") + ">" + rows + "</div>" +
+      "</div>"
+    );
+  }
+  function labelingLogHTML() {
+    var open = state.sidebarOpen["log_labeling"] !== false;
+    var hasEntry = state.label.saved;
+    var rows = hasEntry ? (
+      '<table class="log-table"><thead><tr><th>Date/Time</th><th>Row</th><th>Time Period</th><th>Actual Value</th><th>Reason Tag</th><th>Attribution</th><th>Context</th><th>User</th></tr></thead><tbody>' +
+      "<tr><td>" + nowString() + "</td><td>" + state.label.row + "</td><td>" + DATES[LABEL_IDX] + "</td><td>" + fmt(labelRowValue(state.label.row)) + "</td><td><span class=\"tag-chip\">" + reasonLabel(state.label.reasonTag) + "</span></td><td>" + attributionText(state.label) + "</td><td class=\"wrap\">" + esc(state.label.context) + "</td><td>training_user</td></tr>" +
+      "</tbody></table>"
+    ) : '<div class="empty-log">No labels saved yet for this item.</div>';
+    return (
+      '<div class="log-group ' + (open ? "open" : "") + '" data-log="labeling">' +
+      '<div class="log-group-head"><h4>Labeling Log</h4><span class="log-count">' + (hasEntry ? 1 : 0) + " entries</span>" + chevronIcon.replace("<svg ", '<svg class="chev" ') + "</div>" +
+      '<div class="log-table-wrap" ' + (open ? "" : "hidden") + ">" + rows + "</div>" +
+      "</div>"
+    );
+  }
+  function reasonLabel(key) {
+    var t = REASON_TAGS.filter(function (x) { return x.key === key; })[0];
+    return t ? t.label : "-";
+  }
+  function attributionText(l) {
+    return esc(l.attribution) + (l.attributionUnit === "units" ? " units" : "%");
+  }
+  function nowString() {
+    var d = new Date();
+    return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+  function wireLogs() {
+    document.querySelectorAll(".log-group-head").forEach(function (h) {
+      h.addEventListener("click", function () {
+        var key = "log_" + h.parentElement.getAttribute("data-log");
+        state.sidebarOpen[key] = state.sidebarOpen[key] === false ? true : false;
+        save();
+        renderScreen();
+      });
+    });
+  }
+
+  /* ---------------- Forecast Edit Screen: assemble ---------------- */
+  function feMainHTML() {
+    var r = ITEM.rows;
+    var editUnlocked = state.step1Done;
+    var labelUnlocked = state.step2Done;
+    return (
+      '<div class="fe-main">' +
+      '<div class="sim-badge"><span class="dot"></span>Simulated environment</div>' +
+      '<div class="screen-header"><div><h2 class="screen-title">' + ITEM.sku + " · " + esc(ITEM.site) + "</h2>" +
+      '<div class="screen-sub">' + esc(ITEM.product) + " — " + esc(ITEM.meta) + "</div></div></div>" +
+
+      '<div class="card chart-card"><h3 class="card-title" style="margin-bottom:2px">Forecast Values (Units)</h3>' +
+      '<div class="card-sub" style="margin-bottom:var(--space-3)">Daybreak Pending vs. Machine Forecast, Customer Forecast, Last Year Actuals, and This Year Actuals</div>' +
+      chartSVG(DATES, TODAY_IDX, {
+        thisYearActuals: r.thisYearActuals,
+        lastYearActuals: r.lastYearActuals,
+        machineForecast: r.machineForecast,
+        customerForecast: r.customerForecast,
+        daybreakPending: r.daybreakPending.map(function (v, i) { return i === OVERRIDE_IDX && state.override.submitted ? state.override.newValue : v; })
+      }) +
+      '<div class="chart-legend">' +
+      legendItem("var(--chart-history-ty)", false, "This Year Actuals") +
+      legendItem("var(--chart-history-ly)", true, "Last Year Actuals") +
+      legendItem("var(--chart-forecast-customer)", true, "Customer Forecast") +
+      legendItem("var(--chart-machine-forecast)", true, "Machine Forecast") +
+      legendItem("var(--chart-forecast-daybreak)", true, "Daybreak Pending") +
+      "</div></div>" +
+
+      '<div class="card-head"><div><h3 class="card-title">Forecast Values (Units)</h3></div>' +
+      '<div class="card-actions">' +
+      '<button class="btn-outline-sm' + (state.editMode ? " on" : "") + '" id="editModeBtn" ' + (editUnlocked ? "" : "disabled") + '>' + editIcon + (state.editMode ? "Exit Edit Mode" : "Edit") + "</button>" +
+      '<button class="btn-outline-sm' + (state.labelMode ? " on" : "") + '" id="labelModeBtn" ' + (labelUnlocked ? "" : "disabled") + '>' + tagIcon + (state.labelMode ? "Exit Label Mode" : "Add Label") + "</button>" +
+      "</div></div>" +
+      fePills() +
+      feTableHTML() +
+
+      '<div class="card" style="margin-top:var(--space-5)"><h3 class="card-title" style="margin-bottom:2px">Activity Logs</h3>' +
+      '<div class="activity-logs-sub">Track forecast adjustments and data labeling history</div>' +
+      decisionLogHTML() + labelingLogHTML() +
+      "</div>" +
+      "</div>"
+    );
+  }
+  function bottomBarHTML() {
+    var submitEnabled = state.override.savedPendingSubmit && !state.override.submitted;
+    var statusPill = state.override.submitted ? '<span class="pill pill-status-done">Submitted</span>' : '<span class="pill pill-status-pending">Pending</span>';
+    return (
+      '<div class="bottom-actionbar">' + statusPill +
+      '<button class="btn-primary" id="submitBtn" ' + (submitEnabled ? "" : "disabled") + '>' + checkIcon + "Submit</button>" +
+      "</div>"
+    );
+  }
+  function renderScreen() {
+    var screen = document.getElementById("screen");
+    if (state.screen === "worklist") {
+      screen.innerHTML = worklistHTML();
+      wireWorklist();
+    } else if (state.screen === "decisioncard") {
+      screen.innerHTML = decisionCardHTML();
+      wireDecisionCard();
+    } else {
+      screen.innerHTML = '<div class="fe-wrap"><div class="fe-row">' + feSidebarHTML() + feMainHTML() + "</div>" + bottomBarHTML() + "</div>";
+      wireSidebar();
+      wireTable();
+      wireLogs();
+      var backBtn = document.getElementById("backToWorklist");
+      if (backBtn) backBtn.addEventListener("click", function () { state.screen = "worklist"; save(); renderAll(); });
+      var editBtn = document.getElementById("editModeBtn");
+      if (editBtn) editBtn.addEventListener("click", function () {
+        if (editBtn.disabled) return;
+        state.editMode = !state.editMode;
+        state.labelMode = false;
+        if (state.editMode) state.override.editModeEnteredOnce = true;
+        save();
+        renderAll();
+        if (state.editMode && !state.override.submitted) showToast("Edit Mode on. Click into the dashed cell in Manual Edits to override the forecast — Daybreak Pending will update once you submit.");
+      });
+      var labelBtn = document.getElementById("labelModeBtn");
+      if (labelBtn) labelBtn.addEventListener("click", function () {
+        if (labelBtn.disabled) return;
+        state.labelMode = !state.labelMode;
+        state.editMode = false;
+        if (state.labelMode) state.label.modeEnteredOnce = true;
+        save();
+        renderAll();
+        if (state.labelMode && !state.label.saved) showToast("Label Mode on. Click into either dashed cell — Last Year Actuals or This Year Actuals — to label it.");
+      });
+      var submitBtn = document.getElementById("submitBtn");
+      if (submitBtn) submitBtn.addEventListener("click", submitOverride);
+    }
+    renderEditDialog();
+    renderLabelDialog();
+  }
+
+  /* ---------------- Edit Forecast dialog (override) ---------------- */
+  function agentDecisionRef() { return ITEM.rows.daybreakPending[OVERRIDE_IDX]; }
+  function openEditDialog() {
+    state.editDialogOpen = true;
+    state.editDialogStage = "value";
+    state.override.dialogOpenedOnce = true;
+    if (state.override.newValue === null) state.override.newValue = agentDecisionRef();
+    save();
+    renderCoach();
+    renderEditDialog();
+  }
+  function closeEditDialog() {
+    state.editDialogOpen = false;
+    save();
+    renderEditDialog();
+  }
+  function renderEditDialog() {
+    var el = document.getElementById("editDialog");
+    if (!state.editDialogOpen) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    var o = state.override;
+    var original = agentDecisionRef();
+    var changed = o.newValue !== original;
+    var pctChange = (original && changed) ? (((o.newValue - original) / original) * 100).toFixed(1) : "0.0";
+
+    if (state.editDialogStage === "value") {
+      el.innerHTML =
+        '<div class="dialog-panel"><div class="dialog-head"><div><h3 class="dialog-title">Edit Forecast</h3><p class="dialog-sub">Make adjustments to your forecast value and update reasoning for your changes</p></div>' +
+        '<button class="dialog-close" id="editDialogClose">' + xIcon + "</button></div>" +
+        '<div class="dialog-body">' +
+        '<div class="dlg-toprow"><span class="dlg-selected-pill">Selected: ' + DATES[OVERRIDE_IDX] + "</span>" +
+        '<div class="change-type-wrap"><label class="form-label" style="margin:0">Change Type:</label><select class="field" id="changeTypeSelect">' +
+        CHANGE_TYPES.map(function (t) { return '<option value="' + t + '" ' + (o.changeType === t ? "selected" : "") + ">" + t + "</option>"; }).join("") +
+        "</select></div>" +
+        '<div class="spacer"></div>' +
+        '<div class="agg-pin-toggle"><span class="ap-active">Aggregated</span><span class="ap-label">Pinpoint</span></div>' +
+        "</div>" +
+        '<table class="dlg-table"><tbody>' +
+        '<tr class="dlg-head-row"><th>Fcst Line (Units)</th><td>' + DATES[OVERRIDE_IDX] + "</td></tr>" +
+        "<tr><th>Agent Decision</th><td>" + fmt(original) + "</td></tr>" +
+        "<tr><th>Machine Forecast</th><td>" + fmt(ITEM.rows.machineForecast[OVERRIDE_IDX]) + "</td></tr>" +
+        "<tr><th>Customer Forecast</th><td>-</td></tr>" +
+        '<tr><th>Value</th><td><input class="field value-input" type="number" step="0.01" id="overrideValueInput" value="' + o.newValue + '"></td></tr>' +
+        '<tr><th>Manual Edit</th><td id="manualEditCell">' + (changed ? fmt(o.newValue) : "-") + "</td></tr>" +
+        "<tr><th>Adjustment</th><td id=\"adjustmentCell\">" + (changed ? ((pctChange >= 0 ? "&#8593; " : "&#8595; ") + Math.abs(pctChange) + "%") : "-") + "</td></tr>" +
+        "</tbody></table>" +
+        '<div class="cdp-box"><div class="cdp-head">Customer Disaggregation Preview (Read-only) ' + chevronIcon + '<span class="expand-all">Expand All</span></div>' +
+        '<div class="cdp-search"><input class="field" placeholder="Search customer…" disabled></div>' +
+        '<div class="cdp-row"><b>MTU5MjQ0X1VUQTE=</b> <span style="color:var(--text-subtlest)">MTU5MjQ0X1VUQTE=</span></div>' +
+        "</div>" +
+        "</div>" +
+        '<div class="dialog-footer"><button class="btn-secondary" id="editDialogCancel">Cancel</button><button class="btn-primary" id="addReasonBtn" ' + (changed ? "" : "disabled") + '>Add Reason</button></div>' +
+        "</div>";
+      document.getElementById("editDialogClose").addEventListener("click", closeEditDialog);
+      document.getElementById("editDialogCancel").addEventListener("click", closeEditDialog);
+      document.getElementById("changeTypeSelect").addEventListener("change", function (e) {
+        o.changeType = e.target.value;
+        save();
+      });
+      var valInput = document.getElementById("overrideValueInput");
+      valInput.addEventListener("input", function () {
+        var n = parseFloat(valInput.value);
+        o.newValue = isNaN(n) ? original : n;
+        save();
+        updateAdjustmentCell();
+      });
+      var addReasonBtn = document.getElementById("addReasonBtn");
+      addReasonBtn.addEventListener("click", function () {
+        if (addReasonBtn.disabled) return;
+        state.editDialogStage = "reason";
+        save();
+        renderEditDialog();
+      });
+    } else {
+      var checksHTML = REASON_TAGS.map(function (t) {
+        var checked = o.reasonTags.indexOf(t.key) !== -1;
+        return '<label class="reason-card' + (checked ? " checked" : "") + '" data-reason-key="' + t.key + '">' +
+          '<input type="checkbox" ' + (checked ? "checked" : "") + '><span><p class="rc-label">' + t.label + '</p><p class="rc-sub">' + t.sub + "</p></span></label>";
+      }).join("");
+      var canSave = o.reasonTags.length > 0 && (o.commentary || "").trim().split(/\s+/).filter(Boolean).length >= 3;
+      el.innerHTML =
+        '<div class="dialog-panel"><div class="dialog-head"><div><h3 class="dialog-title">Edit Forecast</h3><p class="dialog-sub">Make adjustments to your forecast value and update reasoning for your changes</p></div>' +
+        '<button class="dialog-close" id="editDialogClose">' + xIcon + "</button></div>" +
+        '<div class="dialog-body">' +
+        '<div class="form-row"><label class="form-label">Reason Tag <span class="req">*</span> — select at least one</label><div class="reason-grid">' + checksHTML + "</div></div>" +
+        '<div class="form-row confidence-wrap"><label class="form-label">How confident do you feel about your forecast? <span class="req">*</span> <span class="confidence-value" id="confVal">' + o.confidence + "</span></label>" +
+        '<input type="range" min="0" max="100" id="confidenceSlider" value="' + o.confidence + '">' +
+        '<div class="confidence-scale"><span>0 – Not Confident</span><span>100 – Extremely Confident</span></div></div>' +
+        '<div class="form-row"><label class="form-label">Add your reasoning: <span class="req">*</span></label>' +
+        '<textarea class="field" id="overrideReasonInput" rows="3" placeholder="Why are you overriding the forecast signal?">' + esc(o.commentary) + "</textarea>" +
+        '<div class="word-note" id="reasonWordNote"></div></div>' +
+        "</div>" +
+        '<div class="dialog-footer"><button class="btn-secondary" id="editDialogBack">&larr; Back</button><button class="btn-primary" id="saveEditBtn" ' + (canSave ? "" : "disabled") + '>Save Edit</button></div>' +
+        "</div>";
+      document.getElementById("editDialogClose").addEventListener("click", closeEditDialog);
+      document.getElementById("editDialogBack").addEventListener("click", function () { state.editDialogStage = "value"; save(); renderEditDialog(); });
+      document.querySelectorAll("[data-reason-key]").forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          e.preventDefault();
+          var key = card.getAttribute("data-reason-key");
+          var idx = o.reasonTags.indexOf(key);
+          if (idx === -1) o.reasonTags.push(key); else o.reasonTags.splice(idx, 1);
+          save();
+          renderEditDialog();
+        });
+      });
+      var slider = document.getElementById("confidenceSlider");
+      slider.addEventListener("input", function () { o.confidence = parseInt(slider.value, 10); document.getElementById("confVal").textContent = o.confidence; save(); });
+      var reasonInput = document.getElementById("overrideReasonInput");
+      var wordNote = document.getElementById("reasonWordNote");
+      var saveBtn = document.getElementById("saveEditBtn");
+      function refreshSaveState() {
+        var n = (reasonInput.value || "").trim().split(/\s+/).filter(Boolean).length;
+        wordNote.textContent = n + " words" + (n < 3 ? " — add a little more detail" : "");
+        saveBtn.disabled = !(o.reasonTags.length > 0 && n >= 3);
+      }
+      reasonInput.addEventListener("input", function () { o.commentary = reasonInput.value; save(); refreshSaveState(); });
+      refreshSaveState();
+      saveBtn.addEventListener("click", function () {
+        o.savedPendingSubmit = true;
+        save();
+        closeEditDialog();
+        showToast("Edit saved. It won't apply until you click <b>Submit</b> — step 2 isn't finished yet.");
+        renderScreen();
+        renderCoach();
+      });
+    }
+  }
+  function updateAdjustmentCell() {
+    var adjCell = document.getElementById("adjustmentCell");
+    var meCell = document.getElementById("manualEditCell");
+    var addReasonBtn = document.getElementById("addReasonBtn");
+    if (!adjCell) return;
+    var original = agentDecisionRef();
+    var changed = state.override.newValue !== original;
+    var pctChange = (original && changed) ? (((state.override.newValue - original) / original) * 100).toFixed(1) : "0.0";
+    adjCell.innerHTML = changed ? ((pctChange >= 0 ? "&#8593; " : "&#8595; ") + Math.abs(pctChange) + "%") : "-";
+    if (meCell) meCell.textContent = changed ? fmt(state.override.newValue) : "-";
+    if (addReasonBtn) addReasonBtn.disabled = !changed;
+  }
+  function submitOverride() {
+    if (!state.override.savedPendingSubmit || state.override.submitted) return;
+    state.override.submitted = true;
+    state.editMode = false;
+    state.sidebarOpen.log_decision = true;
+    var firstTime = !state.step2Done;
+    if (firstTime) { state.step2Done = true; state.openStep = 3; }
+    save();
+    renderAll();
+    if (firstTime) showToast("Submitted. Step 2 complete — the override needed Submit to take effect. Check the Decision Log below.");
+  }
+
+  /* ---------------- Label Cell dialog ---------------- */
+  function labelRowValue(rowKey) {
+    return rowKey === "Last Year Actuals" ? ITEM.rows.lastYearActuals[LABEL_IDX] : ITEM.rows.thisYearActuals[LABEL_IDX];
+  }
+  function openLabelDialog(rowKey) {
+    state.labelDialogOpen = true;
+    state.label.pendingRow = rowKey;
+    state.label.dialogOpenedOnce = true;
+    save();
+    renderCoach();
+    renderLabelDialog();
+  }
+  function closeLabelDialog() {
+    state.labelDialogOpen = false;
+    save();
+    renderLabelDialog();
+  }
+  function renderLabelDialog() {
+    var el = document.getElementById("labelDialog");
+    if (!state.labelDialogOpen) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    var l = state.label;
+    var rowKey = l.pendingRow || "This Year Actuals";
+    var cellValue = labelRowValue(rowKey);
+    var options = REASON_TAGS.map(function (t) { return '<option value="' + t.key + '" ' + (l.reasonTag === t.key ? "selected" : "") + ">" + t.label + "</option>"; }).join("");
+    var canSave = l.reasonTag && l.attribution !== "";
+    el.innerHTML =
+      '<div class="dialog-panel"><div class="dialog-head"><div><h3 class="dialog-title">Label 1 Cell</h3><p class="dialog-sub">' + rowKey + " · " + DATES[LABEL_IDX] + " (the history signal)</p></div>" +
+      '<button class="dialog-close" id="labelDialogClose">' + xIcon + "</button></div>" +
+      '<div class="dialog-body">' +
+      '<div class="selected-cell-box">1 cell selected &mdash; <b>' + rowKey + " &mdash; " + DATES[LABEL_IDX] + "</b> (" + fmt(cellValue) + ' ACT)' + (l.attributionUnit === "%" ? ' &middot; <span class="pct-left" id="pctLeftNote">' + (100 - (parseInt(l.attribution,10) || 0)) + "% left</span>" : "") + "</div>" +
+      '<div class="form-row"><label class="form-label">Reason Tag <span class="req">*</span></label>' +
+      '<select class="field" id="labelReasonSelect"><option value="">Select reason tag</option>' + options + "</select></div>" +
+      '<div class="form-row"><label class="form-label">Attribution <span class="req">*</span></label><div class="attr-row">' +
+      '<select class="field" id="labelUnitSelect"><option value="%" ' + (l.attributionUnit === "%" ? "selected" : "") + '>%</option><option value="units" ' + (l.attributionUnit === "units" ? "selected" : "") + '>Units</option></select>' +
+      '<input class="field" id="labelAttrInput" type="number" min="1" ' + (l.attributionUnit === "%" ? 'max="100"' : "") + ' placeholder="' + (l.attributionUnit === "%" ? "e.g., 100" : "e.g., 60") + '" value="' + esc(l.attribution) + '"></div></div>' +
+      '<div class="form-row"><label class="form-label">Context</label>' +
+      '<textarea class="field" id="labelContextInput" rows="3" placeholder="What really happened in this period?">' + esc(l.context) + "</textarea>" +
+      '<p class="word-note">Best practice: explain why. It helps Dawn’s decision-making improve over time.</p>' +
+      '<div class="step-result warn" id="contextReminder">' + warnIcon + "<span>Add context before saving — it helps Dawn’s decision-making improve over time.</span></div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="dialog-footer"><button class="btn-secondary" id="labelDialogCancel">Cancel</button><button class="btn-primary" id="saveLabelBtn" ' + (canSave ? "" : "disabled") + '>Save Labels</button></div>' +
+      "</div>";
+    document.getElementById("labelDialogClose").addEventListener("click", closeLabelDialog);
+    document.getElementById("labelDialogCancel").addEventListener("click", closeLabelDialog);
+    var sel = document.getElementById("labelReasonSelect");
+    var unitSel = document.getElementById("labelUnitSelect");
+    var attr = document.getElementById("labelAttrInput");
+    var ctx = document.getElementById("labelContextInput");
+    var saveBtn = document.getElementById("saveLabelBtn");
+    var reminder = document.getElementById("contextReminder");
+    function refresh() {
+      l.reasonTag = sel.value; l.attribution = attr.value; l.context = ctx.value;
+      save();
+      saveBtn.disabled = !(l.reasonTag && l.attribution !== "");
+      if ((ctx.value || "").trim().length > 0) reminder.classList.remove("show");
+      var pctNote = document.getElementById("pctLeftNote");
+      if (pctNote) pctNote.textContent = (100 - (parseInt(attr.value, 10) || 0)) + "% left";
+    }
+    sel.addEventListener("change", refresh);
+    unitSel.addEventListener("change", function () {
+      l.attributionUnit = unitSel.value;
+      save();
+      renderLabelDialog();
+    });
+    attr.addEventListener("input", refresh);
+    ctx.addEventListener("input", refresh);
+    saveBtn.addEventListener("click", function () {
+      if ((ctx.value || "").trim().length === 0) {
+        reminder.classList.add("show");
+        ctx.focus();
+        return;
+      }
+      l.saved = true;
+      l.row = rowKey;
+      var firstTime = !state.step3Done;
+      if (firstTime) { state.step3Done = true; state.openStep = 4; }
+      state.labelMode = false;
+      state.sidebarOpen.log_labeling = true;
+      save();
+      closeLabelDialog();
+      renderAll();
+      if (firstTime) showToast("Label saved — no Submit needed. Notice the status chip at the bottom didn't change.");
+    });
+  }
+
+  /* ---------------- Coach / steps ---------------- */
+  function stepUnlocked(n) {
+    if (n === 1) return true;
+    if (n === 2) return state.step1Done;
+    if (n === 3) return state.step2Done;
+    if (n === 4) return state.step3Done;
+    return false;
+  }
+  function stepCardHTML(n, title, sub, bodyHTML) {
+    var done = state["step" + n + "Done"];
+    var unlocked = stepUnlocked(n);
+    var open = state.openStep === n;
+    return (
+      '<div class="step-card ' + (unlocked ? "unlocked" : "locked") + (open ? " open" : "") + '" data-step="' + n + '">' +
+      '<button class="step-head" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="stepBody' + n + '" ' + (unlocked ? "" : "tabindex=\"-1\" aria-disabled=\"true\"") + '>' +
+      '<span class="step-badge ' + (done ? "complete" : open && unlocked ? "active" : "") + '">' + (done ? checkIcon + '<span class="visually-hidden">Complete</span>' : n) + "</span>" +
+      '<span><p class="step-title">' + title + '</p><p class="step-sub">' + sub + "</p></span>" +
+      '<span class="step-chevron" aria-hidden="true">' + chevronIcon + "</span>" +
+      "</button>" +
+      '<div class="step-body" id="stepBody' + n + '" ' + (open ? "" : "hidden") + ">" + bodyHTML + "</div>" +
+      "</div>"
+    );
+  }
+  function overrideRecapHTML() {
+    if (!state.override.submitted) return "";
+    return '<div class="step-result show success">' + checkIcon + "<span>Submitted — <b>" + fmt(state.override.newValue) + "</b> for " + DATES[OVERRIDE_IDX] + ', reason: "' + esc(state.override.commentary) + '"</span></div>';
+  }
+  function labelRecapHTML() {
+    if (!state.label.saved) return "";
+    return '<div class="step-result show success">' + checkIcon + "<span>Labeled <b>" + state.label.row + "</b> · " + DATES[LABEL_IDX] + " as <b>" + reasonLabel(state.label.reasonTag) + "</b> (" + attributionText(state.label) + ' attributed) — no Submit needed.</span></div>';
+  }
+  function quizButtonsHTML(name, answer, correct) {
+    return '<div class="quiz-choices" data-quiz="' + name + '">' +
+      ["yes", "no"].map(function (v) {
+        var cls = "";
+        var suffix = "";
+        if (answer === v) {
+          if (state.quizChecked) {
+            if (v === correct) { cls = "correct"; suffix = '<span aria-hidden="true">' + checkIcon + '</span><span class="visually-hidden"> — correct</span>'; }
+            else { cls = "wrong"; suffix = '<span aria-hidden="true">' + xIcon + '</span><span class="visually-hidden"> — incorrect</span>'; }
+          } else {
+            cls = "selected";
+          }
+        }
+        return '<button class="quiz-btn ' + cls + '" data-quiz-val="' + v + '" data-quiz-name="' + name + '">' + (v === "yes" ? "Yes" : "No") + suffix + "</button>";
+      }).join("") + "</div>";
+  }
+  function microStepHTML(text, status) {
+    return '<div class="micro-step ' + status + '"><span class="ms-box">' + (status === "done" ? checkIcon : "") + "</span><span>" + text + "</span></div>";
+  }
+  function statusFor(doneFlag, activeCondition) {
+    if (doneFlag) return "done";
+    return activeCondition ? "active" : "pending";
+  }
+  function overrideMicroStepsHTML() {
+    var o = state.override;
+    return '<div class="micro-steps">' +
+      microStepHTML("Click <b>Edit</b> to turn on Edit Mode.", statusFor(o.editModeEnteredOnce, true)) +
+      microStepHTML("Click <em>into</em> the dashed <b>" + DATES[OVERRIDE_IDX] + "</b> cell in the <b>Manual Edits</b> row — that’s where your override lands. (<b>Daybreak Pending</b> only shows the new number after you submit.)", statusFor(o.dialogOpenedOnce, o.editModeEnteredOnce && !o.dialogOpenedOnce)) +
+      microStepHTML("Enter a new value, click <b>Add Reason</b>, check a reason tag, set confidence, add a short comment, then <b>Save Edit</b>.", statusFor(o.savedPendingSubmit, o.dialogOpenedOnce && !o.savedPendingSubmit)) +
+      microStepHTML("Click <b>Submit</b> at the bottom of the screen to make it official.", statusFor(o.submitted, o.savedPendingSubmit && !o.submitted)) +
+      "</div>";
+  }
+  function labelMicroStepsHTML() {
+    var l = state.label;
+    return '<div class="micro-steps">' +
+      microStepHTML("Click <b>Add Label</b> to turn on Label Mode.", statusFor(l.modeEnteredOnce, true)) +
+      microStepHTML("Click <em>into</em> the dashed <b>" + DATES[LABEL_IDX] + "</b> cell — either <b>Last Year Actuals</b> or <b>This Year Actuals</b> works.", statusFor(l.dialogOpenedOnce, l.modeEnteredOnce && !l.dialogOpenedOnce)) +
+      microStepHTML("Choose a reason tag, set attribution, add context, then <b>Save Labels</b>.", statusFor(l.saved, l.dialogOpenedOnce && !l.saved)) +
+      "</div>";
+  }
+  function renderCoach() {
+    var container = document.getElementById("stepsContainer");
+    var html = "";
+
+    html += stepCardHTML(1, "Open the Forecast Edit Screen", "Pick a flagged Worklist item",
+      '<p class="step-instructions">In the Worklist, find the flagged item (<b>Meadowbrook Greek Yogurt</b>). You can get to the Forecast Edit Screen either way: click its green <b>Decision Card</b> button, then click <b>Analyze Myself</b> — or click the product cell itself to jump straight there. Either path gets you to the screen where you’ll see both signals: the <b>forecast</b> (Daybreak Pending — a number) and the <b>history</b> (This Year Actuals — what’s true).</p>');
+
+    html += stepCardHTML(2, "Override the forecast signal", "A number needs correcting now",
+      overrideMicroStepsHTML() + overrideRecapHTML());
+
+    html += stepCardHTML(3, "Label the history signal", "Something true should carry forward",
+      labelMicroStepsHTML() + labelRecapHTML());
+
+    var q1correct = "yes", q2correct = "no";
+    var bothAnswered = !!state.q1 && !!state.q2;
+    var bothCorrect = state.q1 === q1correct && state.q2 === q2correct;
+    var checkResultHTML = "";
+    if (state.quizChecked) {
+      checkResultHTML = bothCorrect
+        ? '<div class="step-result show success">' + checkIcon + "<span>Both correct — Submit commits an override; Save Labels commits a label instantly.</span></div>"
+        : '<div class="step-result show warn">' + warnIcon + "<span>Not quite — review what happened when you clicked Submit vs. Save Labels, then try again.</span></div>";
+    }
+    var step4Body = '<p class="step-instructions">Quick check — answer both, click <b>Check answers</b>, then scroll down to the <b>Activity Logs</b> on the Forecast Edit Screen to see the entries your actions created.</p>' +
+      '<div class="quiz-row"><p class="quiz-q">Did your <b>override</b> need a Submit click to take effect?</p>' + quizButtonsHTML("q1", state.q1, q1correct) + "</div>" +
+      '<div class="quiz-row"><p class="quiz-q">Did your <b>label</b> need a Submit click to take effect?</p>' + quizButtonsHTML("q2", state.q2, q2correct) + "</div>" +
+      '<button class="btn-primary" id="checkAnswersBtn" ' + (bothAnswered ? "" : "disabled") + '>Check answers</button>' +
+      checkResultHTML;
+    html += stepCardHTML(4, "Confirm & check the log", "Submit vs. Save — what actually committed?", step4Body);
+
+    container.innerHTML = html;
+
+    container.querySelectorAll(".step-head").forEach(function (head) {
+      head.addEventListener("click", function () {
+        var card = head.closest(".step-card");
+        var n = parseInt(card.getAttribute("data-step"), 10);
+        if (!stepUnlocked(n)) return;
+        state.openStep = state.openStep === n ? 0 : n;
+        save();
+        renderCoach();
+      });
+    });
+    container.querySelectorAll("[data-quiz-val]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-quiz-name");
+        var val = btn.getAttribute("data-quiz-val");
+        state[name] = val;
+        save();
+        renderCoach();
+      });
+    });
+    var checkBtn = document.getElementById("checkAnswersBtn");
+    if (checkBtn) checkBtn.addEventListener("click", function () {
+      if (checkBtn.disabled) return;
+      state.quizChecked = true;
+      save();
+      renderCoach();
+      maybeCompleteStep4();
+    });
+
+    var progress = (["step1Done", "step2Done", "step3Done", "step4Done"].filter(function (k) { return state[k]; }).length / 4) * 100;
+    document.getElementById("progressFill").style.width = progress + "%";
+
+    renderDebrief();
+  }
+  function maybeCompleteStep4() {
+    if (state.q1 === "yes" && state.q2 === "no" && !state.step4Done) {
+      state.step4Done = true;
+      save();
+      showToast("Nice — Submit commits an override. Save Labels commits a label instantly. Step 4 complete.");
+      renderAll();
+    }
+  }
+
+  function renderDebrief() {
+    var card = document.getElementById("debriefCard");
+    var banner = document.getElementById("completeBanner");
+    if (!state.step4Done) { card.style.display = "none"; banner.style.display = "none"; return; }
+    if (!state.scormDone) {
+      card.style.display = "flex";
+      banner.style.display = "none";
+      card.innerHTML =
+        "<h3>All steps complete</h3>" +
+        '<p class="step-instructions">Click Finish activity to wrap up.</p>' +
+        '<button class="btn-primary" id="finishActivityBtn">Finish activity</button>';
+      document.getElementById("finishActivityBtn").addEventListener("click", function () {
+        state.scormDone = true;
+        save();
+        scormComplete();
+        renderDebrief();
+      });
+    } else {
+      card.style.display = "none";
+      banner.style.display = "block";
+    }
+  }
+
+  /* ---------------- Reset / rail ---------------- */
+  var resetBtn = document.getElementById("resetBtn");
+  var resetArmed = false;
+  var resetArmTimer = null;
+  function disarmReset() {
+    if (!resetArmed) return;
+    resetArmed = false;
+    if (resetArmTimer) { clearTimeout(resetArmTimer); resetArmTimer = null; }
+    resetBtn.classList.remove("armed");
+    resetBtn.setAttribute("aria-label", "Reset activity");
+    var resetLabel = resetBtn.querySelector("span");
+    if (resetLabel) resetLabel.textContent = "Reset activity";
+  }
+  resetBtn.addEventListener("click", function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.classList.add("armed");
+      resetBtn.setAttribute("aria-label", "Confirm reset — this will erase your progress. Click again to confirm.");
+      var resetLabel = resetBtn.querySelector("span");
+      if (resetLabel) resetLabel.textContent = "Confirm reset";
+      resetArmTimer = setTimeout(disarmReset, 4000);
+      return;
+    }
+    disarmReset();
+    state = defaultState();
+    save();
+    scormIncomplete();
+    renderAll();
+  });
+  resetBtn.addEventListener("blur", disarmReset);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && resetArmed) disarmReset(); });
+  document.getElementById("railWorklist").addEventListener("click", function () {
+    state.screen = "worklist";
+    save();
+    renderAll();
+  });
+
+  /* ---------------- Instructions drawer (mobile only; layout/accessibility, no scenario logic) ---------------- */
+  (function () {
+    var MOBILE_MQ = window.matchMedia("(max-width: 680px)");
+    var coach = document.getElementById("coachPanel");
+    var toggleBtn = document.getElementById("instructionsToggle");
+    var closeBtn = document.getElementById("coachClose");
+    var backdrop = document.getElementById("coachBackdrop");
+
+    function isMobile() { return MOBILE_MQ.matches; }
+
+    function syncInert() {
+      var shouldHide = isMobile() && !coach.classList.contains("drawer-open");
+      if (shouldHide) { coach.setAttribute("inert", ""); coach.setAttribute("aria-hidden", "true"); }
+      else { coach.removeAttribute("inert"); coach.removeAttribute("aria-hidden"); }
+    }
+
+    function openDrawer() {
+      coach.classList.add("drawer-open");
+      backdrop.hidden = false;
+      toggleBtn.setAttribute("aria-expanded", "true");
+      syncInert();
+      try { closeBtn.focus(); } catch (e) {}
+    }
+    function closeDrawer() {
+      coach.classList.remove("drawer-open");
+      backdrop.hidden = true;
+      toggleBtn.setAttribute("aria-expanded", "false");
+      syncInert();
+      try { toggleBtn.focus(); } catch (e) {}
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      if (coach.classList.contains("drawer-open")) closeDrawer(); else openDrawer();
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && coach.classList.contains("drawer-open")) closeDrawer();
+    });
+    MOBILE_MQ.addEventListener ? MOBILE_MQ.addEventListener("change", function () {
+      if (!isMobile()) { coach.classList.remove("drawer-open"); backdrop.hidden = true; toggleBtn.setAttribute("aria-expanded", "false"); }
+      syncInert();
+    }) : null;
+
+    syncInert();
+  })();
+
+  /* ---------------- Hint: nudges toward the next correct action ---------------- */
+  var hintTimer = null;
+  function targetForStep() {
+    if (state.step4Done) {
+      if (!state.scormDone) {
+        var fin = document.getElementById("finishActivityBtn");
+        if (fin) return { el: fin, text: "Click Finish activity to wrap up." };
+      }
+      return null;
+    }
+    if (!state.step1Done) {
+      if (state.screen === "decisioncard") {
+        var analyzeBtn = document.getElementById("analyzeMyselfBtn");
+        if (analyzeBtn) return { el: analyzeBtn, text: "Click Analyze Myself to open the Forecast Edit Screen." };
+        return null;
+      }
+      var openBtn = document.getElementById("openDecisionCardBtn");
+      if (openBtn) return { el: openBtn, text: "Click Decision Card (or the product cell) to open this item." };
+      return null;
+    }
+    if (state.screen !== "forecast") {
+      var railBtn = document.getElementById("railWorklist");
+      return { el: railBtn, text: "Back on the Worklist — open the item again to continue." };
+    }
+    if (!state.step2Done) {
+      if (state.editDialogOpen) return null;
+      if (!state.editMode) {
+        var eb = document.getElementById("editModeBtn");
+        if (eb) return { el: eb, text: "Click Edit to start overriding the forecast signal." };
+      }
+      if (!state.override.savedPendingSubmit) {
+        var cell = document.getElementById("overrideCellBtn");
+        if (cell) return { el: cell, text: "Click into this Manual Edits cell to override the forecast signal." };
+      } else {
+        var sb = document.getElementById("submitBtn");
+        if (sb) return { el: sb, text: "Click Submit — the override won't take effect until you do." };
+      }
+      return null;
+    }
+    if (!state.step3Done) {
+      if (state.labelDialogOpen) return null;
+      if (!state.labelMode) {
+        var lb2 = document.getElementById("labelModeBtn");
+        if (lb2) return { el: lb2, text: "Click Add Label to start labeling the history signal." };
+      }
+      var lcell = document.getElementById("labelCellBtnTY") || document.getElementById("labelCellBtnLY");
+      if (lcell) return { el: lcell, text: "Click into this cell to label the history signal." };
+      return null;
+    }
+    var unanswered = document.querySelector('.quiz-choices:not([data-answered]) [data-quiz-val="yes"]');
+    return null;
+  }
+  function hideHint() {
+    var layer = document.getElementById("hintLayer");
+    if (layer) layer.innerHTML = "";
+  }
+  function positionHint(target, text) {
+    var layer = document.getElementById("hintLayer");
+    var frame = document.querySelector(".product-frame");
+    if (!layer || !frame) return;
+    var fr = frame.getBoundingClientRect();
+    var tr = target.getBoundingClientRect();
+    if (tr.width === 0 && tr.height === 0) return;
+    var pad = 4;
+    var top = tr.top - fr.top - pad;
+    var left = tr.left - fr.left - pad;
+    var w = tr.width + pad * 2;
+    var h = tr.height + pad * 2;
+    var showBelow = (top + h + 40) < fr.height;
+    var bubbleTop = showBelow ? top + h + 8 : Math.max(4, top - 34);
+    var bubbleLeft = Math.min(Math.max(left, 4), Math.max(4, fr.width - 248));
+    layer.innerHTML =
+      '<div class="hint-ring" style="top:' + top + "px;left:" + left + "px;width:" + w + "px;height:" + h + 'px"></div>' +
+      '<div class="hint-bubble" style="top:' + bubbleTop + "px;left:" + bubbleLeft + 'px">' + esc(text) + "</div>";
+  }
+  function showHint() {
+    var t = targetForStep();
+    if (!t || !t.el) { hideHint(); return; }
+    try { t.el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    requestAnimationFrame(function () { positionHint(t.el, t.text); });
+  }
+  function resetHintTimer() {
+    clearTimeout(hintTimer);
+    hideHint();
+    hintTimer = setTimeout(showHint, 15000);
+  }
+  document.addEventListener("click", resetHintTimer, true);
+  document.addEventListener("keydown", resetHintTimer, true);
+  document.addEventListener("input", resetHintTimer, true);
+
+  function renderAll() {
+    renderTopStepper();
+    renderScreen();
+    renderCoach();
+    resetHintTimer();
+  }
+
+  scormInit();
+  renderAll();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
